@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@import "@fontsource-variable/anybody/standard.css";
+@import "@fontsource/atkinson-hyperlegible-next/400.css";
+@import "@fontsource/atkinson-hyperlegible-next/700.css";
+
+/*
+ * MoneyMentor 2027 — "security print"
+ * Paper is the lavender of the ₹100 note; ink is intaglio indigo.
+ * Each chapter tints the paper toward another denomination.
+ */
+:root {
+  --paper: #e8e5f1;
+  --paper-deep: #dcd7ea;
+  --ink: #221a4a;
+  --ink-soft: #57517e;
+  --ink-faint: #8f8aac;
+  --thread: #08806f;
+  --thread-soft: #b9e0d6;
+  --seal: #b4301b;
+  --marigold: #8a5f00;
+  --marigold-bright: #e0a100;
+  --line: rgb(34 26 74 / 0.16);
+  --wash: var(--paper);
+
+  --font-display: "Anybody Variable", "Anybody", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.6rem, 1.4rem + 1vw, 2.2rem);
+  --step-3: clamp(2.2rem, 1.7rem + 2.4vw, 3.6rem);
+  --step-4: clamp(3rem, 2rem + 5vw, 6.4rem);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-thread: var(--thread);
+  --color-seal: var(--seal);
+  --color-marigold: var(--marigold);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--wash);
+  color: var(--ink);
+  transition: background-color 900ms ease;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; transition: none; }
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection { background: var(--thread); color: var(--paper); }
+
+:focus-visible {
+  outline: 2px solid var(--thread);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Type ─────────────────────────────────────────── */
+.display {
+  font-family: var(--font-display);
+  font-weight: 760;
+  font-stretch: 78%;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.h2 { font-size: var(--step-3); }
+.lede { font-size: var(--step-1); line-height: 1.45; color: var(--ink-soft); max-width: 34ch; text-wrap: pretty; }
+.prose { max-width: 62ch; text-wrap: pretty; }
+.prose p + p { margin-top: 0.9em; }
+.figure {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.01em;
+  transition: font-stretch 500ms cubic-bezier(.2,.8,.2,1);
+}
+.small { font-size: var(--step--1); color: var(--ink-soft); }
+
+/* ── Engraved rule: a fine double line, like the border of a note ── */
+.engraved {
+  border: 0;
+  height: 5px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) top / 100% 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) bottom / 100% 1px no-repeat;
+  opacity: 0.35;
+}
+
+/* ── Fields ───────────────────────────────────────── */
+.field-label { display: block; font-size: var(--step--1); color: var(--ink-soft); margin-bottom: 0.3rem; }
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--ink);
+  padding: 0.35rem 0;
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-1);
+}
+.field:focus { outline: none; border-bottom-color: var(--thread); box-shadow: 0 2px 0 0 var(--thread); }
+.field-plain { font-family: var(--font-body); font-weight: 400; font-size: var(--step-0); }
+
+input[type="range"] { accent-color: var(--thread); width: 100%; height: 28px; }
+
+/* ── Buttons ──────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  font-weight: 700;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+.btn:hover { background: #31276a; }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: rgb(34 26 74 / 0.06); }
+.btn-sm { padding: 0.45rem 0.9rem; font-size: var(--step--1); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 0.15rem 0.65rem; font-size: var(--step--1);
+  background: rgb(255 255 255 / 0.35);
+}
+
+/* Tone is carried by a printed mark, never by colour alone. */
+.tone { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; flex: none; }
+.tone-good { background: var(--thread); }
+.tone-watch { background: transparent; border: 2px solid var(--marigold-bright); }
+.tone-bad { background: var(--seal); border-radius: 2px; transform: rotate(45deg); }
+.tone-info { background: transparent; border: 2px solid var(--ink-soft); }
+
+/* ── Paper surface for panels that need to lift off the wash ── */
+.sheet {
+  background: rgb(255 255 255 / 0.42);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  backdrop-filter: blur(6px);
+}
+
+/* microperforation dots, as on note edges */
+.perf {
+  background-image: radial-gradient(circle, var(--ink) 1px, transparent 1.4px);
+  background-size: 7px 7px;
+  opacity: 0.22;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  html, body { background: #fff !important; }
+}

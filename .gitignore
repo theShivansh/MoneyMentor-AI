@@ -1,2 +1,17 @@
+# secrets
 secrets.toml
-# This file is used to ignore the secrets.toml file in the repository.
+.env
+.env.*
+!.env.example
+# deps and builds
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+# test output
+test-results/
+e2e-shots/
+# python legacy
+__pycache__/
+.venv/
