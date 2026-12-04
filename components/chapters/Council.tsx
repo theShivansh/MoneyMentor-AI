@@ -14,11 +14,11 @@ const AGENTS: { id: AgentId; name: string; job: string }[] = [
   { id: "budget", name: "Budget analyst", job: "Finds the costliest habit" },
   { id: "risk", name: "Risk assessor", job: "Rates how exposed you are" },
   { id: "invest", name: "Investment advisor", job: "Splits the surplus across instruments" },
-  { id: "market", name: "Market researcher", job: "Checks live RBI and inflation figures" },
+  { id: "market", name: "Market researcher", job: "Searches the web for live RBI and inflation figures" },
   { id: "cfo", name: "CFO", job: "Waits for all four, then writes the plan" },
 ];
 
-type AgentState = { status: "idle" | "running" | "done" | "error"; text?: string; receipts?: Receipt[]; ms?: number };
+type AgentState = { status: "idle" | "running" | "done" | "error"; text?: string; receipts?: Receipt[]; ms?: number; model?: string };
 
 export function CouncilChapter() {
   const store = useStore();
@@ -73,7 +73,7 @@ export function CouncilChapter() {
   const handle = (e: CouncilEvent | { type: "fatal"; error: string }) => {
     if (e.type === "start") { setMode(e.mode); setModels(e.models); }
     else if (e.type === "agent") {
-      setAgents((a) => ({ ...a, [e.id]: { status: e.status, text: "text" in e ? e.text : undefined, receipts: "receipts" in e ? e.receipts : undefined, ms: "ms" in e ? e.ms : undefined } }));
+      setAgents((a) => ({ ...a, [e.id]: { status: e.status, text: "text" in e ? e.text : undefined, receipts: "receipts" in e ? e.receipts : undefined, ms: "ms" in e ? e.ms : undefined, model: "model" in e ? e.model : undefined } }));
     } else if (e.type === "plan") store.setPlan(e.plan, e.source);
     else if (e.type === "fatal") setError(e.error);
   };
@@ -95,7 +95,7 @@ export function CouncilChapter() {
 
         <ol className="mt-10 space-y-3" aria-live="polite">
           {AGENTS.map((a, i) => (
-            <AgentLine key={a.id} index={i} agent={a} state={agents[a.id]} model={models[a.id]} dim={!anyStarted} />
+            <AgentLine key={a.id} index={i} agent={a} state={agents[a.id]} model={agents[a.id].model ?? models[a.id]} dim={!anyStarted} />
           ))}
         </ol>
       </div>
@@ -203,7 +203,7 @@ function PromiseNote({ amount, signed, onSign, onUnsign }: { amount: number; sig
             <div className="h-24 w-24"><RosetteSvg params={seal} label="Signed seal" size={200} /></div>
             <div>
               <div className="font-bold">Signed {new Date(signed.signedAt).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</div>
-              <button className="small underline underline-offset-2" onClick={onUnsign}>Withdraw signature</button>
+              <button className="small min-h-9 underline underline-offset-2" onClick={onUnsign}>Withdraw signature</button>
             </div>
           </div>
         ) : (

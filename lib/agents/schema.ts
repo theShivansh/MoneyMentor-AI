@@ -59,7 +59,7 @@ export interface Receipt {
 export type CouncilEvent =
   | { type: "start"; mode: "live" | "engine"; models: Record<AgentId, string> }
   | { type: "agent"; id: AgentId; status: "running" }
-  | { type: "agent"; id: AgentId; status: "done"; text: string; receipts: Receipt[]; ms: number }
+  | { type: "agent"; id: AgentId; status: "done"; text: string; receipts: Receipt[]; ms: number; model?: string }
   | { type: "agent"; id: AgentId; status: "error"; text: string; ms: number }
   | { type: "plan"; plan: Plan; source: "model" | "engine" }
   | { type: "done"; ms: number };

@@ -18,11 +18,11 @@ export function Rail({ progress }: { progress: ChapterProgress }) {
     <>
       {/* Desktop rail */}
       <nav aria-label="Chapters" className="no-print fixed left-0 top-0 z-30 hidden h-dvh w-[248px] flex-col justify-between px-6 py-7 lg:flex">
-        <a href="#note" className="display text-[1.35rem]" style={{ fontStretch: "92%" }}>
+        <a href="#note" className="display inline-flex min-h-9 items-center self-start text-[1.35rem]" style={{ fontStretch: "92%" }}>
           MoneyMentor
         </a>
 
-        <ol className="relative mt-8 flex-1 space-y-[0.9rem] pl-6">
+        <ol className="relative mt-6 flex-1 space-y-[0.4rem] pl-6">
           {/* the thread */}
           <span aria-hidden className="absolute left-[5px] top-1 bottom-1 w-[3px] rounded bg-[var(--thread-soft)]" />
           <span
@@ -45,7 +45,7 @@ export function Rail({ progress }: { progress: ChapterProgress }) {
                 <a
                   href={`#${c.id}`}
                   aria-current={state === "current" ? "step" : undefined}
-                  className="block leading-snug"
+                  className="block py-1 leading-snug"
                   style={{
                     color: state === "ahead" ? "var(--ink-soft)" : "var(--ink)",
                     fontWeight: state === "current" ? 700 : 400,
@@ -76,7 +76,7 @@ export function Rail({ progress }: { progress: ChapterProgress }) {
       </nav>
 
       {/* Mobile: a thread across the top and a now/next strip */}
-      <div className="no-print fixed inset-x-0 top-0 z-30 lg:hidden" style={{ background: "color-mix(in srgb, var(--wash) 88%, transparent)", backdropFilter: "blur(8px)" }}>
+      <div className="no-print fixed inset-x-0 top-0 z-30 lg:hidden" style={{ background: "color-mix(in srgb, var(--wash) 88%, transparent)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}>
         <div className="h-[3px] bg-[var(--thread-soft)]">
           <div className="h-full bg-[var(--thread)]" style={{ width: `${((index + local) / CHAPTERS.length) * 100}%` }} />
         </div>

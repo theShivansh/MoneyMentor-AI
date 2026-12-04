@@ -41,28 +41,25 @@ st.set_page_config(
 #  MODEL REGISTRY
 # ══════════════════════════════════════════════════════════════════════════
 MODELS: Dict[str, str] = {
-    # Budget Analyst — deep 50/30/20 CoT reasoning + anomaly detection
+    # Groq free-tier models only (Dec 2026). The earlier Compound, DeepSeek R1 distill,
+    # Llama 3.3 and Llama 4 Scout models have all been retired by Groq.
     "budget":     "openai/gpt-oss-120b",
-    # Risk Assessor — fast multi-dimensional risk scoring
-    "risk":       "openai/gpt-oss-120b",
-    # Investment Advisor — Indian market expertise: ELSS, SIP, NPS, PPF
+    "risk":       "openai/gpt-oss-20b",
     "investment": "openai/gpt-oss-120b",
-    # Web Researcher — Groq Compound-Beta: native agentic web search
-    "research":   "compound-beta",
-    # Supervisor CFO — deepseek-r1 synthesis with strong reasoning
-    "supervisor": "deepseek-r1-distill-llama-70b",
-    # Chat Advisor — Llama 4 Scout: snappy context-aware multi-turn chat
+    # Web research: gpt-oss with Groq's built-in browser_search tool
+    "research":   "openai/gpt-oss-20b",
+    "supervisor": "qwen/qwen3.8-27b",
     "chat":       "openai/gpt-oss-120b",
 }
-_SUPERVISOR_FALLBACK = "qwen/qwen3.6-27b"
+_SUPERVISOR_FALLBACK = "openai/gpt-oss-120b"
 # Model display names shown in the UI
 MODEL_DISPLAY: Dict[str, str] = {
-    "budget":     "llama-3.3-70b",
-    "risk":       "llama-3.3-70b",
-    "investment": "llama-3.3-70b",
-    "research":   "compound-beta",
-    "supervisor": "deepseek-r1-distill-70b",
-    "chat":       "llama-4-scout",
+    "budget":     "gpt-oss-120b",
+    "risk":       "gpt-oss-20b",
+    "investment": "gpt-oss-120b",
+    "research":   "gpt-oss-20b + browser search",
+    "supervisor": "qwen3.8-27b",
+    "chat":       "gpt-oss-120b",
 }
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -209,7 +206,7 @@ INVESTMENT_TOOLS = [
     },
 ]
 
-WEB_TOOLS: List[Dict] = []  # compound-beta uses its own built-in search
+WEB_TOOLS: List[Dict] = []  # gpt-oss browser search uses its own built-in search
 
 SUPERVISOR_TOOLS = [
     {
@@ -857,7 +854,7 @@ class AgentState(TypedDict):
 # ══════════════════════════════════════════════════════════════════════════
 
 def _budget_agent(s: AgentState, c: Groq) -> str:
-    """Agent 1 — Budget Analyst: qwen/qwen3.6-27b"""
+    """Agent 1 — Budget Analyst: openai/gpt-oss-120b"""
     total = sum(s["expenses"].values())
     net   = s["income"] - total
     sr    = net / s["income"] * 100 if s["income"] > 0 else 0
@@ -889,7 +886,7 @@ def _budget_agent(s: AgentState, c: Groq) -> str:
 
 
 def _risk_agent(s: AgentState, c: Groq) -> str:
-    """Agent 2 — Risk Assessor: qwen/qwen3.6-27b"""
+    """Agent 2 — Risk Assessor: openai/gpt-oss-120b"""
     total  = sum(s["expenses"].values())
     runway = round(s["savings"] / total, 1) if total > 0 else 0
     er     = round(total / s["income"] * 100, 1) if s["income"] > 0 else 0
@@ -921,7 +918,7 @@ def _risk_agent(s: AgentState, c: Groq) -> str:
 
 
 def _investment_agent(s: AgentState, c: Groq) -> str:
-    """Agent 3 — Investment Advisor: qwen/qwen3.6-27b"""
+    """Agent 3 — Investment Advisor: openai/gpt-oss-120b"""
     total      = sum(s["expenses"].values())
     investable = max(0, s["income"] - total)
     tgt        = s.get("target") or 0
@@ -949,8 +946,8 @@ def _investment_agent(s: AgentState, c: Groq) -> str:
 
 
 def _web_agent(s: AgentState, c: Groq) -> Tuple[str, List[Dict]]:
-    """Agent 4 — Web Researcher: compound-beta (native agentic search) → DDG fallback"""
-    # Keep system + user SHORT to avoid 413 — compound-beta is sensitive to payload size
+    """Agent 4 — Web Researcher: gpt-oss browser search (native agentic search) → DDG fallback"""
+    # Keep system + user SHORT to avoid 413 — gpt-oss browser search is sensitive to payload size
     system = (
         "You are a macro-finance analyst covering India. "
         "Search the web and report current figures with citations."
@@ -973,14 +970,16 @@ def _web_agent(s: AgentState, c: Groq) -> Tuple[str, List[Dict]]:
             ],
             max_tokens=700,
             temperature=0.3,
+            tools=[{"type": "browser_search"}],
+            tool_choice="auto",
         )
         msg = r.choices[0].message
         ans = _strip_think(msg.content or "")
-        # compound-beta may return content via tool_calls on some queries
+        # browser search may return content via tool_calls on some queries
         if not ans.strip():
             ans = _extract_tool_text(msg)
         if not ans.strip():
-            raise ValueError("Empty response from compound-beta")
+            raise ValueError("Empty response from gpt-oss browser search")
         return ans, raw
     except Exception:
         # Fallback: DDG scrape → if empty, use built-in India finance KB
@@ -1018,7 +1017,7 @@ def _web_agent(s: AgentState, c: Groq) -> Tuple[str, List[Dict]]:
 
 
 def _supervisor_agent(s: AgentState, c: Groq) -> str:
-    """Agent 5 — Supervisor CFO: deepseek-r1-distill-llama-70b → llama-3.3-70b fallback.
+    """Agent 5 — Supervisor CFO: qwen/qwen3.8-27b → gpt-oss-120b fallback.
     Trims each agent's output to avoid 413 Request Entity Too Large.
     """
     # Hard-cap each sub-report to prevent oversized payloads
@@ -1629,10 +1628,10 @@ def _build_report(d: Dict, s: AgentState, score: int) -> str:
 
     lines += ["", "---", "## Agent Analysis Reports", ""]
     for title, key in [
-        ("Budget Analyst (llama-3.3-70b)", "budget_analysis"),
-        ("Risk Assessor (llama-4-scout)", "risk_assessment"),
-        ("Investment Advisor (llama-3.3-70b)", "investment_advice"),
-        ("Web Researcher (compound-beta)", "web_insights"),
+        ("Budget Analyst (gpt-oss-120b)", "budget_analysis"),
+        ("Risk Assessor (gpt-oss-120b)", "risk_assessment"),
+        ("Investment Advisor (gpt-oss-120b)", "investment_advice"),
+        ("Web Researcher (gpt-oss browser search)", "web_insights"),
     ]:
         lines += [f"### {title}", s.get(key, "No output."), ""]
 
@@ -1709,11 +1708,11 @@ def main() -> None:
 
         roster = [
             ("◈ Budget Analyst",     "openai/gpt-oss-120b",          "50/30/20 CoT math + anomaly flags"),
-            ("◈ Risk Assessor",      "llama-4-scout-17b-16e",            "CRITICAL→LOW scoring + goal gap"),
-            ("◈ Investment Advisor", "qwen/qwen3.6-27b",          "SEBI instruments + SIP allocation"),
-            ("◈ Web Researcher",     "compound-beta (native search)",     "Live RBI · CPI · market data"),
+            ("◈ Risk Assessor",      "openai/gpt-oss-120b",            "CRITICAL→LOW scoring + goal gap"),
+            ("◈ Investment Advisor", "openai/gpt-oss-120b",          "SEBI instruments + SIP allocation"),
+            ("◈ Web Researcher",     "gpt-oss-20b + browser search",     "Live RBI · CPI · market data"),
             ("◈ Supervisor CFO",     "gpt-oss-120b → 70B fallback",      "30/60/90-day plan synthesis"),
-            ("◈ Chat Advisor",       "llama-4-scout-17b-16e",            "Context-aware multi-turn Q&A"),
+            ("◈ Chat Advisor",       "openai/gpt-oss-120b",            "Context-aware multi-turn Q&A"),
         ]
         for name, mdl, desc in roster:
             st.markdown(
@@ -1734,7 +1733,7 @@ def main() -> None:
             f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:9px;'
             f'color:var(--ts);letter-spacing:.05em;line-height:2.1;">'
             f'{lg} · true parallel fan-out<br>'
-            f'compound-beta native web search<br>'
+            f'gpt-oss browser_search web search<br>'
             f'NoSessionContext-safe <br>'
             f'DDG fallback for web agent<br>'
             f'Monte Carlo 1200-sim engine<br>'
@@ -1757,7 +1756,7 @@ def main() -> None:
         '<span class="sdot"></span>'
         '5-Agent Parallel &nbsp;·&nbsp; 6-Model Roster &nbsp;·&nbsp; '
         'Monte Carlo Engine &nbsp;·&nbsp; FY 2026-27 Tax Engine &nbsp;·&nbsp; '
-        'compound-beta Live Search &nbsp;·&nbsp; GPT-OSS-120B Synthesis'
+        'gpt-oss Browser Search &nbsp;·&nbsp; GPT-OSS-120B Synthesis'
         '</div>',
         unsafe_allow_html=True,
     )
@@ -2500,7 +2499,7 @@ def main() -> None:
                     "web_raw": [], "final_report": "", "messages": [],
                 }
 
-                # Build compact prompts — compound-beta 413s on large payloads
+                # Build compact prompts — gpt-oss browser search 413s on large payloads
                 if topic == "Live RBI, SIP, CPI, Liquid Fund Data":
                     system = "You are a macro-finance analyst. Search the web and report current India finance figures."
                     user = (
@@ -2515,9 +2514,9 @@ def main() -> None:
                     system = "You are an expert in Indian personal finance. Search the web for current data."
                     user = f"Give current data and actionable advice for Indian investors on: {topic}"
 
-                with st.spinner("Searching live market data with compound-beta…"):
+                with st.spinner("Searching live market data with gpt-oss browser search…"):
                     try:
-                        # Keep messages short — compound-beta 413s on large payloads
+                        # Keep messages short — gpt-oss browser search 413s on large payloads
                         r = groq_client.chat.completions.create(
                             model=MODELS["research"],
                             messages=[
@@ -2531,7 +2530,7 @@ def main() -> None:
                         if not mkt_data.strip():
                             mkt_data = _extract_tool_text(msg)
                         if not mkt_data.strip():
-                            raise ValueError("Empty compound-beta response")
+                            raise ValueError("Empty gpt-oss browser search response")
                     except Exception:
                         # DDG fallback → always inject KB so model has real data
                         raw_ddg = _ddg(topic, n=5)
@@ -2683,7 +2682,7 @@ def main() -> None:
             else:
                 st.markdown(
                     f'<div style="display:flex;justify-content:flex-start;margin-bottom:8px;">'
-                    f'<div class="cb-ai"><span class="cb-lbl">◈ MoneyMentor · llama-4-scout</span>'
+                    f'<div class="cb-ai"><span class="cb-lbl">◈ MoneyMentor · gpt-oss-120b</span>'
                     f'{msg["content"]}</div></div>',
                     unsafe_allow_html=True,
                 )

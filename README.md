@@ -14,12 +14,12 @@ You read your month in seven short chapters: income, spending, emergency cushion
 |---|---|---|
 | Runtime | Python + Streamlit, one 2,700-line file | Next.js 16 App Router on Vercel, TypeScript |
 | AI layer | Raw Groq SDK calls, prompt-only maths | Vercel AI SDK 7 + `@ai-sdk/groq`, real tool calling against deterministic engines |
-| Agents | 4 parallel + supervisor, deprecated models (`compound-beta`, `deepseek-r1-distill`) | 4 parallel + CFO, current models (`openai/gpt-oss-120b`, `gpt-oss-20b`, `groq/compound-mini`), all overridable by env |
+| Agents | 4 parallel + supervisor on now-retired models (`compound-beta`, `deepseek-r1-distill`, llama-3.3, llama-4-scout) | 4 parallel + CFO on Groq free-tier models only (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`), each with a fallback; web data via gpt-oss `browser_search`; retired IDs blocked |
 | Tax | New-regime slabs out of date | FY 2026-27 slabs (unchanged by Budget 2026), 87A rebate to ₹12 L, marginal relief, surcharge, break-even deduction solver |
 | Monte Carlo | Unseeded, normal returns | Seeded log-normal, 2,000 runs, yearly fan bands, step-up SIP, inflation toggle |
 | Without a key | App stops | Works fully: a rules engine writes the plan and answers common questions |
 | Key handling | Pasted into the UI each session | Server env `GROQ_API_KEY`; optional bring-your-own key kept in the browser |
-| Tests | None | 33 unit/integration tests (Vitest) + 27-check Chrome walkthrough with axe |
+| Tests | None | 41 unit/integration tests (Vitest) + Chrome/Firefox/WebKit walkthroughs across phone, tablet and desktop sizes, with axe |
 
 ## The interface
 
@@ -44,7 +44,7 @@ npm run dev                    # http://localhost:3000
 ## Test
 
 ```bash
-npm test                       # 33 Vitest tests: engines, council (mocked Groq), schemas
+npm test                       # 41 Vitest tests: engines, council (mocked Groq), schemas
 npm run build && npm start &   # production server on :3000
 BASE=http://localhost:3000 npm run e2e   # 27-check Chrome walkthrough + axe (needs Chrome; set CHROME=/path)
 ```

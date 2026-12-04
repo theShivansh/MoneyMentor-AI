@@ -56,8 +56,8 @@ function GoalRow({ plan, index, count, onChange, onRemove, onMove }: {
   const funded = plan.monthlyNeeded > 0 ? Math.min(1, plan.allocated / plan.monthlyNeeded) : 1;
   return (
     <li className="sheet p-5 sm:p-6">
-      <div className="grid gap-5 sm:grid-cols-[2fr_1.3fr_1fr]">
-        <div>
+      <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_9rem]">
+        <div className="sm:col-span-2">
           <label className="field-label" htmlFor={`${id}-n`}>Goal {index + 1}</label>
           <input id={`${id}-n`} className="field field-plain" value={g.name} maxLength={80} onChange={(e) => onChange({ name: e.target.value })} />
         </div>
@@ -71,14 +71,14 @@ function GoalRow({ plan, index, count, onChange, onRemove, onMove }: {
       <p className="mt-3 flex gap-2 text-[0.95rem]">
         <span className="pt-[0.4em]"><ToneMark tone={plan.feasible ? "good" : "watch"} /></span>
         <span>
-          Costs {inr(plan.inflatedTarget)} by then. Needs {inr(plan.monthlyNeeded)} a month in a {plan.vehicle.toLowerCase()}.{" "}
+          Costs {inr(plan.inflatedTarget)} by then. Needs {inr(plan.monthlyNeeded)} a month in {plan.vehicle}.{" "}
           {plan.feasible ? "Fully funded." : `Short by ${inr(plan.shortfall)} a month at this priority.`}
         </span>
       </p>
-      <div className="mt-3 flex gap-3 text-[0.86rem]">
-        <button className="underline underline-offset-2 disabled:opacity-40" disabled={index === 0} onClick={() => onMove(-1)}>Move up</button>
-        <button className="underline underline-offset-2 disabled:opacity-40" disabled={index === count - 1} onClick={() => onMove(1)}>Move down</button>
-        <button className="ml-auto text-[var(--ink-soft)] underline underline-offset-2 hover:text-[var(--seal)]" onClick={onRemove}>Remove goal</button>
+      <div className="mt-2 flex gap-1 text-[0.86rem]">
+        <button className="min-h-9 px-2 underline underline-offset-2 disabled:opacity-40" disabled={index === 0} onClick={() => onMove(-1)}>Move up</button>
+        <button className="min-h-9 px-2 underline underline-offset-2 disabled:opacity-40" disabled={index === count - 1} onClick={() => onMove(1)}>Move down</button>
+        <button className="ml-auto min-h-9 px-2 text-[var(--ink-soft)] underline underline-offset-2 hover:text-[var(--seal)]" onClick={onRemove}>Remove goal</button>
       </div>
     </li>
   );

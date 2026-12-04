@@ -27,7 +27,7 @@ export function KeySettings() {
       <div className="flex items-center justify-between gap-2">
         <span className="font-bold">{serverKey === null ? "Checking…" : mode}</span>
         {!serverKey && serverKey !== null && (
-          <button className="underline underline-offset-2" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={id}>
+          <button className="min-h-8 px-1 underline underline-offset-2" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={id}>
             {byok ? "Change" : "Add key"}
           </button>
         )}

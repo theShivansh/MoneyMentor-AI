@@ -3,7 +3,8 @@ import type { Profile } from "../engine/types";
 import { snapshot, type Snapshot } from "../engine/snapshot";
 import { inr, months as fmtMonths, pct } from "../engine/format";
 import { financeTools } from "./tools";
-import { MODEL_IDS, type ModelFactory } from "./models";
+import { MODEL_IDS, shouldFallBack, type ModelFactory, type ModelRole } from "./models";
+import type { LanguageModel } from "ai";
 import { PlanSchema, type AgentId, type CouncilEvent, type Plan, type Receipt } from "./schema";
 
 type Emit = (e: CouncilEvent) => void;
@@ -33,6 +34,23 @@ const BRIEFS: Record<Exclude<AgentId, "cfo" | "market">, { system: string; promp
   },
 };
 
+/** Try each model in the role's chain; move on only for rate limits, retired or unavailable models. */
+async function viaChain<T>(model: ModelFactory, role: ModelRole, run: (m: LanguageModel, id: string) => Promise<T>): Promise<{ out: T; id: string }> {
+  let last: unknown;
+  for (const { id, model: m } of model.chain(role)) {
+    try {
+      return { out: await run(m, id), id };
+    } catch (err) {
+      last = err;
+      if (!shouldFallBack(err)) break;
+    }
+  }
+  throw last;
+}
+
+// gpt-oss reasons before answering; "low" keeps each call inside the free tier's 8K tokens/minute.
+const lean = (id: string) => (id.startsWith("openai/gpt-oss") ? { groq: { reasoningEffort: "low" as const } } : undefined);
+
 export async function runCouncil(profile: Profile, model: ModelFactory | null, emit: Emit) {
   const t0 = Date.now();
   const snap = snapshot(profile);
@@ -51,21 +69,25 @@ export async function runCouncil(profile: Profile, model: ModelFactory | null, e
     const start = Date.now();
     emit({ type: "agent", id, status: "running" });
     try {
-      const r = await generateText({
-        model: model(id),
-        system: BRIEFS[id].system,
-        prompt: `${BRIEFS[id].prompt}\nMonthly surplus: ${inr(snap.allocation.surplus)}. Cushion top-up: ${inr(snap.allocation.cushionTopUp)}.`,
-        tools,
-        stopWhen: isStepCount(5),
-        temperature: 0.4,
-        abortSignal: AbortSignal.timeout(45_000),
-      });
+      const { out: r, id: used } = await viaChain(model, id, (m, mid) =>
+        generateText({
+          model: m,
+          system: BRIEFS[id].system,
+          prompt: `${BRIEFS[id].prompt}\nMonthly surplus: ${inr(snap.allocation.surplus)}. Cushion top-up: ${inr(snap.allocation.cushionTopUp)}.`,
+          tools,
+          stopWhen: isStepCount(5),
+          temperature: 0.4,
+          maxOutputTokens: 900,
+          providerOptions: lean(mid),
+          abortSignal: AbortSignal.timeout(45_000),
+        }),
+      );
       const receipts: Receipt[] = r.steps.flatMap((s) =>
         s.toolResults.map((tr) => ({ tool: tr.toolName, input: tr.input, output: tr.output })),
       );
       const text = clean(r.text) || "The agent returned no text.";
       outputs[id] = text;
-      emit({ type: "agent", id, status: "done", text, receipts, ms: Date.now() - start });
+      emit({ type: "agent", id, status: "done", text, receipts, ms: Date.now() - start, model: used });
     } catch (err) {
       const text = engineText(id, profile, snap);
       outputs[id] = text;
@@ -77,19 +99,27 @@ export async function runCouncil(profile: Profile, model: ModelFactory | null, e
     const start = Date.now();
     emit({ type: "agent", id: "market", status: "running" });
     try {
-      const r = await generateText({
-        model: model("market"),
-        system:
-          "You are a macro analyst covering India. Search the web. Report only figures you found, each with its source name and month. Under 110 words, plain sentences.",
-        prompt:
-          "Current RBI repo rate; latest India CPI inflation print; typical 1-year bank FD rates at large banks; current PPF rate. One line each.",
-        temperature: 0.2,
-        abortSignal: AbortSignal.timeout(45_000),
-      });
+      const { out: r, id: used } = await viaChain(model, "market", (m, mid) =>
+        generateText({
+          model: m,
+          system:
+            "You are a macro analyst covering India. Use browser search. Report only figures you found, each with its source name and month. Under 110 words, plain sentences.",
+          prompt:
+            "Current RBI repo rate; latest India CPI inflation print; typical 1-year bank FD rates at large banks; current PPF rate. One line each.",
+          tools: { browser_search: model.browserSearch() },
+          // "auto", not "required": Groq runs the search server-side, so the reply may carry no client tool call.
+          toolChoice: "auto",
+          temperature: 0.2,
+          maxOutputTokens: 900,
+          providerOptions: lean(mid),
+          abortSignal: AbortSignal.timeout(45_000),
+        }),
+      );
       const text = clean(r.text);
       if (!text) throw new Error("Empty research response.");
       outputs.market = text;
-      emit({ type: "agent", id: "market", status: "done", text, receipts: [{ tool: "web_search", input: "India rates", output: "via Groq Compound" }], ms: Date.now() - start });
+      const sources = (r.sources ?? []).filter((x) => x.sourceType === "url").slice(0, 5).map((x) => ({ title: (x as { title?: string }).title ?? "", url: (x as { url: string }).url }));
+      emit({ type: "agent", id: "market", status: "done", text, receipts: [{ tool: "browser_search", input: "RBI repo rate, CPI, FD rates, PPF rate", output: sources.length ? sources : "Groq browser search (gpt-oss)" }], ms: Date.now() - start, model: used });
     } catch (err) {
       const text = "Live market figures are unavailable right now, so this plan does not depend on them.";
       outputs.market = text;
@@ -104,8 +134,8 @@ export async function runCouncil(profile: Profile, model: ModelFactory | null, e
   emit({ type: "agent", id: "cfo", status: "running" });
   let plan: Plan | null = null;
   try {
-    const r = await generateText({
-      model: model("cfo"),
+    const { out: r, id: used } = await viaChain(model, "cfo", (m, mid) => generateText({
+      model: m,
       system:
         "You are the household's CFO. Merge the council's findings into a 30/60/90-day plan. Use only rupee figures that appear in the findings or the facts block. " +
         'Reply with JSON only, no prose: {"day30":[...],"day60":[...],"day90":[...],"boldMove":"...","promise":<₹ per month the user should pay themselves first>,"confidence":<0-100>}. Each list has 2-3 short imperative actions.',
@@ -117,11 +147,13 @@ export async function runCouncil(profile: Profile, model: ModelFactory | null, e
         `MARKET: ${cap(outputs.market, 300)}`,
       ].join("\n"),
       temperature: 0.3,
+      maxOutputTokens: 1200,
+      providerOptions: lean(mid),
       abortSignal: AbortSignal.timeout(45_000),
-    });
+    }));
     plan = parsePlan(r.text);
     if (plan) {
-      emit({ type: "agent", id: "cfo", status: "done", text: plan.boldMove, receipts: [], ms: Date.now() - start });
+      emit({ type: "agent", id: "cfo", status: "done", text: plan.boldMove, receipts: [], ms: Date.now() - start, model: used });
       emit({ type: "plan", plan, source: "model" });
     } else {
       throw new Error("The CFO reply was not valid plan JSON.");

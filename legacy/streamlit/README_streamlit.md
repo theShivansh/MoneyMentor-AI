@@ -1,3 +1,5 @@
+> **Dec 2026:** models updated to Groq free-tier IDs only; retired models removed. The maintained app is the Next.js version at the repository root.
+
 
 <div align="center">
 
@@ -74,7 +76,7 @@ MoneyMentor AI is a **full-stack AI engineering project** that simulates a perso
 │                                                                     │
 │  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  ┌────────────────┐ │
 │  │  Budget Analyst  │  │  Risk Assessor  │  │ Invest Advisor  │  │ Web Researcher │ │
-│  │  llama-3.3-70b  │  │  llama-3.3-70b  │  │  llama-3.3-70b  │  │ compound-beta  │ │
+│  │  gpt-oss-120b  │  │  gpt-oss-120b  │  │  gpt-oss-120b  │  │ gpt-oss-20b (browser_search)  │ │
 │  │                 │  │                 │  │                 │  │  (agentic web) │ │
 │  │ 50/30/20 split  │  │ CRITICAL/HIGH/  │  │ ELSS · SIP ·   │  │ RBI repo rate  │ │
 │  │ anomaly detect  │  │ MEDIUM/LOW risk │  │ PPF · NPS ·    │  │ CPI · SIP perf │ │
@@ -86,8 +88,8 @@ MoneyMentor AI is a **full-stack AI engineering project** that simulates a perso
                                    ▼
 ┌─────────────────────────────────────────────────────────────────────┐
 │                     SUPERVISOR CFO                                  │
-│              deepseek-r1-distill-llama-70b                          │
-│     → fallback: qwen/qwen3.6-27b                            │
+│              qwen/qwen3.8-27b                          │
+│     → fallback: openai/gpt-oss-120b                            │
 │                                                                     │
 │  Synthesises all 4 reports → 30 / 60 / 90-Day Execution Plan       │
 │  Payload-trimmed (280 chars/agent) to prevent 413 overflows         │
@@ -96,7 +98,7 @@ MoneyMentor AI is a **full-stack AI engineering project** that simulates a perso
                     ┌──────────────┼───────────────┐
                     ▼              ▼               ▼
              Tab 2: Analysis  Tab 3: Charts   Tab 7: Chat
-             Agent Panels     MC Simulator    llama-4-scout
+             Agent Panels     MC Simulator    gpt-oss-120b
 ```
 
 ### Key Architectural Decisions
@@ -112,13 +114,13 @@ When LLMs respond with a `function_call` instead of text (`message.content == No
 
 **4. Three-Layer Fallback for Web Data**
 ```
-compound-beta (native search)
+gpt-oss-20b (browser_search) (native search)
     ↓ fails (timeout / 413 / empty)
 DuckDuckGo HTML scraper (multi-pattern regex)
     ↓ DDG HTML changed / blocked
 _INDIA_FINANCE_KB (curated hardcoded knowledge base)
     ↓ always available
-llama-3.3-70b synthesises answer
+gpt-oss-120b synthesises answer
 ```
 
 ---
@@ -126,32 +128,32 @@ llama-3.3-70b synthesises answer
 ## 🤖 Agent Intelligence Layer
 
 ### Agent 1 — Budget Analyst
-**Model:** `qwen/qwen3.6-27b`
+**Model:** `openai/gpt-oss-120b`
 
 Performs 50/30/20 rule decomposition with category-level anomaly detection. The prompt is engineered to produce **exactly 4 numbered, Rs-denominated insights** with no preamble — output is deterministic in structure, enabling reliable UI rendering. Needs/wants classification uses a case-insensitive keyword matcher against Indian household expense categories.
 
 ### Agent 2 — Risk Assessor
-**Model:** `qwen/qwen3.6-27b`
+**Model:** `openai/gpt-oss-120b`
 
 Computes emergency runway (`savings ÷ monthly_burn`), 6-month fund gap, expense-to-income ratio, and goal monthly requirement vs available surplus. Prompt enforces strict output format (`RISK LEVEL:` header + 3 numbered vulnerabilities + `IMMEDIATE FIX:`) — no tools used, ensuring content is never `None`.
 
 ### Agent 3 — Investment Advisor
-**Model:** `qwen/qwen3.6-27b`
+**Model:** `openai/gpt-oss-120b`
 
 India-specific portfolio construction against real investable surplus. System prompt specifies allocation format verbatim: `[Instrument] — [Fund Name] — Rs[X]/mo ([Y]%) — [reason]`. Forces naming real SEBI-registered AMCs (Mirae Asset, Quant MF, Motilal Oswal, SBI, HDFC) rather than generic placeholders. Ends with 12-month and 3-year corpus projections.
 
 ### Agent 4 — Web Researcher
-**Model:** `compound-beta` (Groq's native agentic search model)
+**Model:** `gpt-oss-20b (browser_search)` (Groq's native agentic search model)
 
-Payload is intentionally minimal (system: 1 sentence, user: 4 bullet points) to avoid the **413 Request Entity Too Large** error that compound-beta triggers with verbose prompts. Returns live RBI rates, SIP performance, CPI, and liquid fund yields with citations. Falls back to DuckDuckGo + curated KB on failure.
+Payload is intentionally minimal (system: 1 sentence, user: 4 bullet points) to avoid the **413 Request Entity Too Large** error that gpt-oss-20b (browser_search) triggers with verbose prompts. Returns live RBI rates, SIP performance, CPI, and liquid fund yields with citations. Falls back to DuckDuckGo + curated KB on failure.
 
 ### Agent 5 — Supervisor CFO
-**Model:** `deepseek-r1-distill-llama-70b` → `qwen/qwen3.6-27b`
+**Model:** `qwen/qwen3.8-27b` → `openai/gpt-oss-120b`
 
 Synthesises all 4 agent outputs. Each sub-report is hard-capped to 280 characters (`_cap()` helper) before being included in the supervisor prompt — this keeps the total token count well within limits while preserving the key insight from each agent. Outputs a structured 30/60/90-day plan with bold formatting applied at render time.
 
 ### Agent 6 — Chat Advisor
-**Model:** `qwen/qwen3.6-27b`
+**Model:** `openai/gpt-oss-120b`
 
 Multi-turn conversational advisor with rolling 10-message history. System prompt is dynamically constructed with live financial context (income, expenses, agent analysis snapshot). Responds in max 4 sentences with an emoji lead and Rs-denominated advice.
 
@@ -198,7 +200,7 @@ Multi-turn conversational advisor with rolling 10-message history. System prompt
 
 ### Tab 6 · Market Insights
 - 8 research topics (RBI data, ELSS, Nifty, Small/Large cap, PPF vs NPS, Gold vs equity)
-- compound-beta live web search → DDG fallback → curated KB fallback
+- gpt-oss-20b (browser_search) live web search → DDG fallback → curated KB fallback
 - Styled output card with line-by-line rendering
 - 6 reference cards (RBI, SEBI MFs, PPF, NPS, Liquid Funds, ELSS)
 
@@ -314,25 +316,25 @@ No Streamlit globals are accessed from worker threads — a common mistake that 
 
 ```python
 MODELS = {
-    "budget":     "qwen/qwen3.6-27b",          # Rich CoT, reliable text
-    "risk":       "qwen/qwen3.6-27b",          # Structured format output
-    "investment": "qwen/qwen3.6-27b",          # Domain knowledge depth
-    "research":   "compound-beta",                    # Native agentic web search
-    "supervisor": "deepseek-r1-distill-llama-70b",   # Chain-of-thought reasoning
-    "chat":       "qwen/qwen3.6-27b",  # Fast multi-turn
+    "budget":     "openai/gpt-oss-120b",          # Rich CoT, reliable text
+    "risk":       "openai/gpt-oss-120b",          # Structured format output
+    "investment": "openai/gpt-oss-120b",          # Domain knowledge depth
+    "research":   "gpt-oss-20b (browser_search)",                    # Native agentic web search
+    "supervisor": "qwen/qwen3.8-27b",   # Chain-of-thought reasoning
+    "chat":       "openai/gpt-oss-120b",  # Fast multi-turn
 }
 ```
 
 **Why these models?**
-- `qwen/qwen3.6-27b` — Best balance of instruction-following and domain knowledge on Groq's free tier; produces structured, Rs-denominated output reliably
-- `compound-beta` — Groq's only model with **native tool-use web search**; no API keys needed for live data
-- `deepseek-r1-distill-llama-70b` — Chain-of-thought reasoning for synthesis tasks; produces more coherent multi-step plans than instruction-tuned models
-- `llama-4-scout-17b` — Optimised for short, snappy responses; ideal for chat where latency matters
+- `openai/gpt-oss-120b` — Best balance of instruction-following and domain knowledge on Groq's free tier; produces structured, Rs-denominated output reliably
+- `gpt-oss-20b (browser_search)` — Groq's only model with **native tool-use web search**; no API keys needed for live data
+- `qwen/qwen3.8-27b` — Chain-of-thought reasoning for synthesis tasks; produces more coherent multi-step plans than instruction-tuned models
+- `openai/gpt-oss-120b` — Optimised for short, snappy responses; ideal for chat where latency matters
 
 **Fallback chain:**
 ```
-deepseek-r1 (supervisor) → llama-3.3-70b (always available)
-compound-beta (web)      → DDG scrape → India Finance KB → llama-3.3-70b
+qwen3.8-27b (supervisor) → gpt-oss-120b (always available)
+gpt-oss-20b (browser_search) (web)      → DDG scrape → India Finance KB → gpt-oss-120b
 ```
 
 ---

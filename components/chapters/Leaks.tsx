@@ -25,7 +25,7 @@ export function LeaksChapter() {
 
       <div className="mt-12 max-w-[46rem]">
         <div className="space-y-4 text-[0.95rem] sm:space-y-3">
-          <div aria-hidden className="small hidden grid-cols-[1fr_8.5rem_auto_auto] gap-x-3 sm:grid">
+          <div aria-hidden className="small hidden grid-cols-[1fr_9.5rem_auto_auto] gap-x-3 sm:grid">
             <span>Expense</span>
             <span>Per month</span>
             <span>Type</span>
@@ -56,7 +56,7 @@ export function LeaksChapter() {
 function ExpenseRow({ e, onChange, onRemove }: { e: Expense; onChange: (p: Partial<Expense>) => void; onRemove: () => void }) {
   const id = useId();
   return (
-    <div className="grid grid-cols-[1fr_auto_auto] items-end gap-x-3 gap-y-1 sm:grid-cols-[1fr_8.5rem_auto_auto]">
+    <div className="grid grid-cols-[1fr_auto_auto] items-end gap-x-3 gap-y-1 sm:grid-cols-[1fr_9.5rem_auto_auto]">
       <div className="col-span-3 sm:col-span-1">
         <label className="sr-only" htmlFor={`${id}-l`}>Expense name</label>
         <input id={`${id}-l`} className="field field-plain" value={e.label} maxLength={60} onChange={(ev) => onChange({ label: ev.target.value })} />
@@ -70,7 +70,7 @@ function ExpenseRow({ e, onChange, onRemove }: { e: Expense; onChange: (p: Parti
             key={k}
             aria-pressed={e.kind === k}
             onClick={() => onChange({ kind: k })}
-            className="px-3 py-1"
+            className="min-h-9 px-3"
             style={{ background: e.kind === k ? "var(--ink)" : "transparent", color: e.kind === k ? "var(--paper)" : "var(--ink)" }}
           >
             {k === "need" ? "Need" : "Want"}
@@ -78,7 +78,7 @@ function ExpenseRow({ e, onChange, onRemove }: { e: Expense; onChange: (p: Parti
         ))}
       </div>
       <div>
-        <button className="px-2 py-1 text-[var(--ink-soft)] hover:text-[var(--seal)]" onClick={onRemove} aria-label={`Remove ${e.label}`}>
+        <button className="grid min-h-9 min-w-9 place-items-center text-[var(--ink-soft)] hover:text-[var(--seal)]" onClick={onRemove} aria-label={`Remove ${e.label}`}>
           ✕
         </button>
       </div>

@@ -35,7 +35,16 @@ const planJson = JSON.stringify({
   boldMove: "Pay yourself ₹20,000 first.", promise: 20000, confidence: 78,
 });
 
-async function collect(model: ((id: string) => MockLanguageModelV4) | null) {
+const browserSearch = () => ({ type: "provider", id: "groq.browser_search", args: {} });
+/** Build a ModelFactory from per-role mock chains. */
+function factory(pick: (role: string) => MockLanguageModelV4 | MockLanguageModelV4[]) {
+  return {
+    chain: (role: string) => [pick(role)].flat().map((m, i) => ({ id: `mock-${role}-${i}`, model: m })),
+    browserSearch,
+  };
+}
+
+async function collect(model: ReturnType<typeof factory> | null) {
   const events: CouncilEvent[] = [];
   await runCouncil(DEFAULT_PROFILE, model as never, (e) => events.push(e));
   return events;
@@ -50,7 +59,7 @@ describe("council · live mode with mocked Groq", () => {
       market: new MockLanguageModelV4({ doGenerate: { content: [{ type: "text", text: "Repo rate 5.25% (RBI, Dec 2026)." }], finishReason: stop, usage, warnings: [] } as never }),
       cfo: new MockLanguageModelV4({ doGenerate: { content: [{ type: "text", text: "Here you go: " + planJson }], finishReason: stop, usage, warnings: [] } as never }),
     };
-    const events = await collect((id) => models[id]);
+    const events = await collect(factory((id) => models[id]));
 
     expect(events[0]).toMatchObject({ type: "start", mode: "live" });
     const done = events.filter((e) => e.type === "agent" && e.status === "done");
@@ -67,12 +76,30 @@ describe("council · live mode with mocked Groq", () => {
   it("falls back to the engine when a model throws or the CFO returns junk", async () => {
     const boom = new MockLanguageModelV4({ doGenerate: async () => { throw new Error("401 invalid api key"); } });
     const junk = new MockLanguageModelV4({ doGenerate: { content: [{ type: "text", text: "not json" }], finishReason: stop, usage, warnings: [] } as never });
-    const events = await collect((id) => (id === "cfo" ? junk : boom));
+    const events = await collect(factory((id) => (id === "cfo" ? junk : boom)));
     const errs = events.filter((e) => e.type === "agent" && e.status === "error");
     expect(errs.length).toBe(5);
     expect((errs[0] as { text: string }).text).toMatch(/rejected the API key|rules engine|unavailable/);
     const plan = events.find((e) => e.type === "plan") as Extract<CouncilEvent, { type: "plan" }>;
     expect(plan.source).toBe("engine");
+  });
+});
+
+describe("council · model fallback chain", () => {
+  it("moves to the next free model when the first is rate-limited", async () => {
+    const limited = new MockLanguageModelV4({ doGenerate: async () => { throw Object.assign(new Error("429 rate_limit_exceeded"), { statusCode: 429 }); } });
+    const ok = new MockLanguageModelV4({ doGenerate: { content: [{ type: "text", text: "LOW. Fine." }], finishReason: stop, usage, warnings: [] } as never });
+    const cfo = new MockLanguageModelV4({ doGenerate: { content: [{ type: "text", text: planJson }], finishReason: stop, usage, warnings: [] } as never });
+    const events = await collect(factory((id) => (id === "cfo" ? cfo : [limited, ok])));
+    const risk = events.find((e) => e.type === "agent" && e.id === "risk" && e.status === "done") as { model?: string };
+    expect(risk.model).toBe("mock-risk-1");
+    expect(ok.doGenerateCalls.length).toBeGreaterThan(0);
+  });
+  it("does not retry other models on a bad key", async () => {
+    const bad = new MockLanguageModelV4({ doGenerate: async () => { throw Object.assign(new Error("401 invalid api key"), { statusCode: 401 }); } });
+    const spare = new MockLanguageModelV4({ doGenerate: { content: [{ type: "text", text: "x" }], finishReason: stop, usage, warnings: [] } as never });
+    await collect(factory(() => [bad, spare]));
+    expect(spare.doGenerateCalls.length).toBe(0);
   });
 });
 

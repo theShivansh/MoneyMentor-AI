@@ -91,7 +91,7 @@ export function CompoundChapter() {
                 <label className="flex items-center gap-2"><input type="checkbox" checked={stepUp} onChange={(e) => setStepUp(e.target.checked)} /> Raise the SIP 10% every year</label>
                 <label className="flex items-center gap-2"><input type="checkbox" checked={real} onChange={(e) => setReal(e.target.checked)} /> Show in today&apos;s rupees</label>
               </fieldset>
-              <button className="small mt-4 underline underline-offset-2" onClick={() => { setGuess(null); setDraft(null); }}>Guess again</button>
+              <button className="small mt-4 min-h-9 underline underline-offset-2" onClick={() => { setGuess(null); setDraft(null); }}>Guess again</button>
             </motion.div>
           )}
         </AnimatePresence>

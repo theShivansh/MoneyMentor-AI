@@ -8,6 +8,7 @@ import {
   type UIMessage,
 } from "ai";
 import { groqFactory, resolveKey } from "@/lib/agents/models";
+import { firstAvailable } from "@/lib/agents/availability";
 import { ProfileSchema } from "@/lib/agents/schema";
 import { financeTools } from "@/lib/agents/tools";
 import { snapshot } from "@/lib/engine/snapshot";
@@ -34,8 +35,12 @@ export async function POST(req: Request) {
   if (!key) return engineReply(profile, messages);
 
   const s = snapshot(profile);
+  // Primary chat model, or its free-tier fallback if the primary is rate-limited or retired.
+  const candidates = groqFactory(key).chain("chat");
+  const pick = await firstAvailable(candidates.map((c) => c.id), key);
+  const chosen = candidates.find((c) => c.id === pick) ?? candidates[0];
   const result = streamText({
-    model: groqFactory(key)("chat"),
+    model: chosen.model,
     system:
       "You are MoneyMentor, a calm, direct personal-finance advisor for India. " +
       "Use the tools for every number; never estimate maths yourself. Rupees with Indian grouping. " +
@@ -46,6 +51,8 @@ export async function POST(req: Request) {
     tools: financeTools(profile),
     stopWhen: isStepCount(5),
     temperature: 0.5,
+    maxOutputTokens: 900,
+    providerOptions: chosen.id.startsWith("openai/gpt-oss") ? { groq: { reasoningEffort: "low" } } : undefined,
     abortSignal: AbortSignal.timeout(50_000),
   });
 

@@ -3,9 +3,9 @@ import { requiredMonthlySip } from "./sip";
 
 /** Asset-mix assumption by horizon: short goals stay in debt, long ones in equity. */
 export function assumedReturn(months: number): { rate: number; vehicle: string } {
-  if (months < 36) return { rate: 0.07, vehicle: "Liquid or short-duration debt fund" };
-  if (months < 60) return { rate: 0.09, vehicle: "Balanced advantage or hybrid fund" };
-  return { rate: 0.12, vehicle: "Nifty 50 index fund SIP" };
+  if (months < 36) return { rate: 0.07, vehicle: "a liquid or short-duration debt fund" };
+  if (months < 60) return { rate: 0.09, vehicle: "a balanced advantage or hybrid fund" };
+  return { rate: 0.12, vehicle: "a Nifty 50 index fund SIP" };
 }
 
 export interface GoalPlan {

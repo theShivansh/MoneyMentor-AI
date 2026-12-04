@@ -51,12 +51,12 @@ export function Story() {
       <Rail progress={progress} />
 
       {/* The note itself: sticky on wide screens, a faint watermark on phones. */}
-      <div aria-hidden={false} className="no-print pointer-events-none fixed inset-0 z-0 opacity-[0.14] lg:hidden">
+      <div aria-hidden={false} className="no-print pointer-events-none fixed inset-0 z-0 opacity-[0.14] xl:hidden">
         <Guilloche params={params} label="Your money drawn as a guilloché rosette" />
       </div>
 
       <div className="relative z-10 lg:pl-[248px]">
-        <div className="mx-auto grid max-w-[1400px] gap-x-10 px-5 sm:px-10 lg:grid-cols-[minmax(0,1fr)_minmax(320px,38vw)]">
+        <div className="mx-auto grid max-w-[1400px] gap-x-10 px-5 sm:px-10 xl:grid-cols-[minmax(0,1fr)_minmax(340px,34vw)]">
           <main id="main" className="min-w-0 pt-10 lg:pt-0">
             <NoteChapter />
             <InflowChapter />
@@ -70,13 +70,13 @@ export function Story() {
               <p className="max-w-[60ch]">
                 MoneyMentor gives general information about personal finance in India. It is not SEBI-registered investment advice or tax advice. Your numbers are kept in this browser&apos;s storage and are sent to the server only when you run the council or ask a question.
               </p>
-              <button className="mt-4 underline underline-offset-2" onClick={() => { if (confirm("Clear your numbers, plan and signature from this browser?")) reset(); }}>
+              <button className="mt-4 min-h-9 underline underline-offset-2" onClick={() => { if (confirm("Clear your numbers, plan and signature from this browser?")) reset(); }}>
                 Clear my data from this browser
               </button>
             </footer>
           </main>
 
-          <aside className="no-print sticky top-0 hidden h-dvh flex-col justify-center lg:flex" aria-label="Your note">
+          <aside className="no-print sticky top-0 hidden h-dvh flex-col justify-center xl:flex" aria-label="Your note">
             <div className="relative aspect-square w-full">
               <Guilloche params={params} label={`Your money drawn as a guilloché rosette. ${legend}`} />
             </div>
