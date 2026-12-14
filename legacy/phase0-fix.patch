@@ -1,0 +1,209 @@
+--- orig.tmp	2026-12-12 06:46:35.277061567 +0000
++++ finance_groq.py	2026-12-12 06:46:35.278705657 +0000
+@@ -47,22 +47,23 @@
+     "risk":       "openai/gpt-oss-120b",
+     # Investment Advisor — Indian market expertise: ELSS, SIP, NPS, PPF
+     "investment": "openai/gpt-oss-120b",
+-    # Web Researcher — Groq Compound-Beta: native agentic web search
+-    "research":   "compound-beta",
++    # Web Researcher — Groq gpt-oss browser search: native agentic web search
++    "research":   "openai/gpt-oss-20b",   # + Groq browser_search (gpt-oss browser search is gone)
+     # Supervisor CFO — deepseek-r1 synthesis with strong reasoning
+-    "supervisor": "deepseek-r1-distill-llama-70b",
++    "supervisor": "openai/gpt-oss-120b",   # deepseek-r1-distill-llama-70b shut down 2 Oct 2025
+     # Chat Advisor — Llama 4 Scout: snappy context-aware multi-turn chat
+     "chat":       "openai/gpt-oss-120b",
+ }
+-_SUPERVISOR_FALLBACK = "qwen/qwen3.6-27b"
++_SUPERVISOR_FALLBACK = "openai/gpt-oss-20b"  # qwen/qwen3.6-27b shut down 14 Sep 2026
++WEB_SEARCH_TOOLS = [{"type": "browser_search"}]
+ # Model display names shown in the UI
+ MODEL_DISPLAY: Dict[str, str] = {
+-    "budget":     "llama-3.3-70b",
+-    "risk":       "llama-3.3-70b",
+-    "investment": "llama-3.3-70b",
+-    "research":   "compound-beta",
+-    "supervisor": "deepseek-r1-distill-70b",
+-    "chat":       "llama-4-scout",
++    "budget":     "gpt-oss-120b",
++    "risk":       "gpt-oss-120b",
++    "investment": "gpt-oss-120b",
++    "research":   "gpt-oss-20b + browser search",
++    "supervisor": "gpt-oss-120b",
++    "chat":       "gpt-oss-120b",
+ }
+ 
+ # ══════════════════════════════════════════════════════════════════════════
+@@ -209,7 +210,7 @@
+     },
+ ]
+ 
+-WEB_TOOLS: List[Dict] = []  # compound-beta uses its own built-in search
++WEB_TOOLS: List[Dict] = []  # gpt-oss browser search uses its own built-in search
+ 
+ SUPERVISOR_TOOLS = [
+     {
+@@ -247,13 +248,14 @@
+ # ══════════════════════════════════════════════════════════════════════════
+ #  INDIAN TAX CONSTANTS (FY 2026-27)
+ # ══════════════════════════════════════════════════════════════════════════
+-TAX_SLABS_NEW = [  # New regime (FY 2026-27)
+-    (0,       300_000, 0.00),
+-    (300_001, 700_000, 0.05),
+-    (700_001, 1_000_000, 0.10),
+-    (1_000_001, 1_200_000, 0.15),
+-    (1_200_001, 1_500_000, 0.20),
+-    (1_500_001, float("inf"), 0.30),
++TAX_SLABS_NEW = [  # New regime (FY 2026-27, unchanged from FY 2025-26)
++    (0,         400_000, 0.00),
++    (400_000,   800_000, 0.05),
++    (800_000,   1_200_000, 0.10),
++    (1_200_000, 1_600_000, 0.15),
++    (1_600_000, 2_000_000, 0.20),
++    (2_000_000, 2_400_000, 0.25),
++    (2_400_000, float("inf"), 0.30),
+ ]
+ TAX_SLABS_OLD = [  # Old regime
+     (0,       250_000, 0.00),
+@@ -949,8 +951,8 @@
+ 
+ 
+ def _web_agent(s: AgentState, c: Groq) -> Tuple[str, List[Dict]]:
+-    """Agent 4 — Web Researcher: compound-beta (native agentic search) → DDG fallback"""
+-    # Keep system + user SHORT to avoid 413 — compound-beta is sensitive to payload size
++    """Agent 4 — Web Researcher: gpt-oss browser search (native agentic search) → DDG fallback"""
++    # Keep system + user SHORT to avoid 413 — gpt-oss browser search is sensitive to payload size
+     system = (
+         "You are a macro-finance analyst covering India. "
+         "Search the web and report current figures with citations."
+@@ -971,16 +973,19 @@
+                 {"role": "system", "content": system},
+                 {"role": "user",   "content": user},
+             ],
+-            max_tokens=700,
++            max_tokens=1500,
+             temperature=0.3,
++            tools=WEB_SEARCH_TOOLS,
++            tool_choice="required",
++            reasoning_effort="low",
+         )
+         msg = r.choices[0].message
+         ans = _strip_think(msg.content or "")
+-        # compound-beta may return content via tool_calls on some queries
++        # gpt-oss browser search may return content via tool_calls on some queries
+         if not ans.strip():
+             ans = _extract_tool_text(msg)
+         if not ans.strip():
+-            raise ValueError("Empty response from compound-beta")
++            raise ValueError("Empty response from gpt-oss browser search")
+         return ans, raw
+     except Exception:
+         # Fallback: DDG scrape → if empty, use built-in India finance KB
+@@ -1243,9 +1248,11 @@
+     # New regime
+     taxable_new = max(0, annual_income - STD_DEDUCTION_NEW)
+     tax_new     = _compute(TAX_SLABS_NEW, taxable_new)
+-    # Rebate u/s 87A: no tax if taxable <= 7L in new regime
+-    if taxable_new <= 700_000:
+-        tax_new = 0
++    # Rebate u/s 87A: up to Rs60,000 if taxable <= 12L; marginal relief just above 12L
++    if taxable_new <= 1_200_000:
++        tax_new = max(0.0, tax_new - 60_000)
++    else:
++        tax_new = min(tax_new, taxable_new - 1_200_000)
+     tax_new_with_cess = tax_new * 1.04  # 4% health & education cess
+ 
+     # Old regime
+@@ -1632,7 +1639,7 @@
+         ("Budget Analyst (llama-3.3-70b)", "budget_analysis"),
+         ("Risk Assessor (llama-4-scout)", "risk_assessment"),
+         ("Investment Advisor (llama-3.3-70b)", "investment_advice"),
+-        ("Web Researcher (compound-beta)", "web_insights"),
++        ("Web Researcher (gpt-oss browser search)", "web_insights"),
+     ]:
+         lines += [f"### {title}", s.get(key, "No output."), ""]
+ 
+@@ -1711,7 +1718,7 @@
+             ("◈ Budget Analyst",     "openai/gpt-oss-120b",          "50/30/20 CoT math + anomaly flags"),
+             ("◈ Risk Assessor",      "llama-4-scout-17b-16e",            "CRITICAL→LOW scoring + goal gap"),
+             ("◈ Investment Advisor", "qwen/qwen3.6-27b",          "SEBI instruments + SIP allocation"),
+-            ("◈ Web Researcher",     "compound-beta (native search)",     "Live RBI · CPI · market data"),
++            ("◈ Web Researcher",     "gpt-oss browser search (native search)",     "Live RBI · CPI · market data"),
+             ("◈ Supervisor CFO",     "gpt-oss-120b → 70B fallback",      "30/60/90-day plan synthesis"),
+             ("◈ Chat Advisor",       "llama-4-scout-17b-16e",            "Context-aware multi-turn Q&A"),
+         ]
+@@ -1734,7 +1741,7 @@
+             f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:9px;'
+             f'color:var(--ts);letter-spacing:.05em;line-height:2.1;">'
+             f'{lg} · true parallel fan-out<br>'
+-            f'compound-beta native web search<br>'
++            f'gpt-oss browser search native web search<br>'
+             f'NoSessionContext-safe <br>'
+             f'DDG fallback for web agent<br>'
+             f'Monte Carlo 1200-sim engine<br>'
+@@ -1757,7 +1764,7 @@
+         '<span class="sdot"></span>'
+         '5-Agent Parallel &nbsp;·&nbsp; 6-Model Roster &nbsp;·&nbsp; '
+         'Monte Carlo Engine &nbsp;·&nbsp; FY 2026-27 Tax Engine &nbsp;·&nbsp; '
+-        'compound-beta Live Search &nbsp;·&nbsp; GPT-OSS-120B Synthesis'
++        'gpt-oss browser search Live Search &nbsp;·&nbsp; GPT-OSS-120B Synthesis'
+         '</div>',
+         unsafe_allow_html=True,
+     )
+@@ -1766,7 +1773,7 @@
+         '<div class="mm-sub">'
+         'Your 2027-era Personal CFO — five specialised AI models execute in true parallel: '
+         'Llama 3.3 70B for budget math and Indian portfolio construction, '
+-        'Llama 4 Scout for instant risk scoring, Groq Compound-Beta for live market '
++        'Llama 4 Scout for instant risk scoring, Groq gpt-oss browser search for live market '
+         'web search, synthesised by GPT-OSS-120B into your personalised 30/60/90-day '
+         'execution plan. Monte Carlo simulations, FY 2026-27 Indian tax optimiser, '
+         'and multi-goal tracker included.'
+@@ -2462,7 +2469,7 @@
+         st.markdown('<div class="s-ttl">India Market Insights</div>', unsafe_allow_html=True)
+         st.markdown(
+             '<div style="font-family:Outfit,sans-serif;font-size:13.5px;color:var(--ts);">'
+-            'Powered by Groq Compound-Beta with native web search. '
++            'Powered by Groq gpt-oss browser search with native web search. '
+             'Fetches live RBI rates, SIP performance, CPI, and liquid fund yields.</div><br>',
+             unsafe_allow_html=True,
+         )
+@@ -2500,7 +2507,7 @@
+                     "web_raw": [], "final_report": "", "messages": [],
+                 }
+ 
+-                # Build compact prompts — compound-beta 413s on large payloads
++                # Build compact prompts — gpt-oss browser search 413s on large payloads
+                 if topic == "Live RBI, SIP, CPI, Liquid Fund Data":
+                     system = "You are a macro-finance analyst. Search the web and report current India finance figures."
+                     user = (
+@@ -2515,23 +2522,25 @@
+                     system = "You are an expert in Indian personal finance. Search the web for current data."
+                     user = f"Give current data and actionable advice for Indian investors on: {topic}"
+ 
+-                with st.spinner("Searching live market data with compound-beta…"):
++                with st.spinner("Searching live market data with gpt-oss browser search…"):
+                     try:
+-                        # Keep messages short — compound-beta 413s on large payloads
++                        # Keep messages short — gpt-oss browser search 413s on large payloads
+                         r = groq_client.chat.completions.create(
+                             model=MODELS["research"],
+                             messages=[
+                                 {"role": "system", "content": system},
+                                 {"role": "user",   "content": user},
+                             ],
+-                            max_tokens=700, temperature=0.3,
++                            max_tokens=1500, temperature=0.3,
++                            tools=WEB_SEARCH_TOOLS, tool_choice="required",
++                            reasoning_effort="low",
+                         )
+                         msg = r.choices[0].message
+                         mkt_data = _strip_think(msg.content or "")
+                         if not mkt_data.strip():
+                             mkt_data = _extract_tool_text(msg)
+                         if not mkt_data.strip():
+-                            raise ValueError("Empty compound-beta response")
++                            raise ValueError("Empty gpt-oss browser search response")
+                     except Exception:
+                         # DDG fallback → always inject KB so model has real data
+                         raw_ddg = _ddg(topic, n=5)

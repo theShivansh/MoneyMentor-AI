@@ -1,0 +1,3916 @@
+{
+ "source": "finance_groq.original.py",
+ "health": [
+  {
+   "input": {
+    "income": 75000.0,
+    "expenses": {
+     "Rent": 0.0,
+     "Utilities": 0.0,
+     "Groceries": 0.0,
+     "Transport": 0.0,
+     "Dining": 0.0,
+     "Entertainment": 0.0,
+     "Shopping": 0.0,
+     "Other": 0.0
+    },
+    "savings": 15000.0,
+    "target": 500000,
+    "timeline": 36
+   },
+   "output": 86
+  },
+  {
+   "input": {
+    "income": 0.0,
+    "expenses": {
+     "Rent": 8100.0,
+     "Utilities": 11600.0,
+     "Groceries": 5900.0,
+     "Transport": 3800.0,
+     "Dining": 7400.0,
+     "Entertainment": 11200.0,
+     "Shopping": 7400.0,
+     "Other": 5600.0
+    },
+    "savings": 50000.0,
+    "target": 500000,
+    "timeline": 60
+   },
+   "output": 37
+  },
+  {
+   "input": {
+    "income": 32000.0,
+    "expenses": {
+     "Rent": 2300.0,
+     "Utilities": 1600.0,
+     "Groceries": 1900.0,
+     "Transport": 1700.0,
+     "Dining": 600.0,
+     "Entertainment": 1200.0,
+     "Shopping": 2300.0,
+     "Other": 2300.0
+    },
+    "savings": 2500000.0,
+    "target": 5000000,
+    "timeline": 60
+   },
+   "output": 84
+  },
+  {
+   "input": {
+    "income": 60000.0,
+    "expenses": {
+     "Rent": 3800.0,
+     "Utilities": 1200.0,
+     "Groceries": 1200.0,
+     "Transport": 2200.0,
+     "Dining": 4100.0,
+     "Entertainment": 3300.0,
+     "Shopping": 1700.0,
+     "Other": 3800.0
+    },
+    "savings": 300000.0,
+    "target": 5000000,
+    "timeline": null
+   },
+   "output": 92
+  },
+  {
+   "input": {
+    "income": 95000.0,
+    "expenses": {
+     "Rent": 3500.0,
+     "Utilities": 6700.0,
+     "Groceries": 4700.0,
+     "Transport": 4900.0,
+     "Dining": 7300.0,
+     "Entertainment": 3200.0,
+     "Shopping": 7700.0,
+     "Other": 7000.0
+    },
+    "savings": 0.0,
+    "target": 500000,
+    "timeline": 12
+   },
+   "output": 86
+  },
+  {
+   "input": {
+    "income": 75000.0,
+    "expenses": {
+     "Rent": 7500.0,
+     "Utilities": 7500.0,
+     "Groceries": 8500.0,
+     "Transport": 3300.0,
+     "Dining": 8700.0,
+     "Entertainment": 3000.0,
+     "Shopping": 2600.0,
+     "Other": 3900.0
+    },
+    "savings": 300000.0,
+    "target": 5000000,
+    "timeline": 60
+   },
+   "output": 83
+  },
+  {
+   "input": {
+    "income": 95000.0,
+    "expenses": {
+     "Rent": 11700.0,
+     "Utilities": 18700.0,
+     "Groceries": 14800.0,
+     "Transport": 16100.0,
+     "Dining": 12500.0,
+     "Entertainment": 7600.0,
+     "Shopping": 14300.0,
+     "Other": 23100.0
+    },
+    "savings": 900000.0,
+    "target": 100000,
+    "timeline": 6
+   },
+   "output": 22
+  },
+  {
+   "input": {
+    "income": 400000.0,
+    "expenses": {
+     "Rent": 0.0,
+     "Utilities": 0.0,
+     "Groceries": 0.0,
+     "Transport": 0.0,
+     "Dining": 0.0,
+     "Entertainment": 0.0,
+     "Shopping": 0.0,
+     "Other": 0.0
+    },
+    "savings": 900000.0,
+    "target": 500000,
+    "timeline": 60
+   },
+   "output": 86
+  },
+  {
+   "input": {
+    "income": 180000.0,
+    "expenses": {
+     "Rent": 17800.0,
+     "Utilities": 16100.0,
+     "Groceries": 7500.0,
+     "Transport": 7400.0,
+     "Dining": 18000.0,
+     "Entertainment": 17800.0,
+     "Shopping": 14400.0,
+     "Other": 6500.0
+    },
+    "savings": 300000.0,
+    "target": 500000,
+    "timeline": 12
+   },
+   "output": 95
+  },
+  {
+   "input": {
+    "income": 250000.0,
+    "expenses": {
+     "Rent": 20500.0,
+     "Utilities": 24400.0,
+     "Groceries": 28200.0,
+     "Transport": 37400.0,
+     "Dining": 43900.0,
+     "Entertainment": 21900.0,
+     "Shopping": 14500.0,
+     "Other": 20600.0
+    },
+    "savings": 15000.0,
+    "target": 5000000,
+    "timeline": 12
+   },
+   "output": 42
+  },
+  {
+   "input": {
+    "income": 60000.0,
+    "expenses": {
+     "Rent": 7500.0,
+     "Utilities": 6700.0,
+     "Groceries": 4700.0,
+     "Transport": 7300.0,
+     "Dining": 11100.0,
+     "Entertainment": 12700.0,
+     "Shopping": 8800.0,
+     "Other": 11200.0
+    },
+    "savings": 300000.0,
+    "target": 1500000,
+    "timeline": null
+   },
+   "output": 21
+  },
+  {
+   "input": {
+    "income": 120000.0,
+    "expenses": {
+     "Rent": 21000.0,
+     "Utilities": 8500.0,
+     "Groceries": 21800.0,
+     "Transport": 22700.0,
+     "Dining": 9000.0,
+     "Entertainment": 10500.0,
+     "Shopping": 13800.0,
+     "Other": 18400.0
+    },
+    "savings": 900000.0,
+    "target": 100000,
+    "timeline": null
+   },
+   "output": 42
+  },
+  {
+   "input": {
+    "income": 32000.0,
+    "expenses": {
+     "Rent": 3200.0,
+     "Utilities": 3300.0,
+     "Groceries": 5600.0,
+     "Transport": 4000.0,
+     "Dining": 1700.0,
+     "Entertainment": 5100.0,
+     "Shopping": 5800.0,
+     "Other": 4100.0
+    },
+    "savings": 2500000.0,
+    "target": null,
+    "timeline": null
+   },
+   "output": 45
+  },
+  {
+   "input": {
+    "income": 32000.0,
+    "expenses": {
+     "Rent": 3200.0,
+     "Utilities": 2600.0,
+     "Groceries": 4600.0,
+     "Transport": 1100.0,
+     "Dining": 3600.0,
+     "Entertainment": 3700.0,
+     "Shopping": 4800.0,
+     "Other": 1200.0
+    },
+    "savings": 15000.0,
+    "target": null,
+    "timeline": null
+   },
+   "output": 67
+  },
+  {
+   "input": {
+    "income": 400000.0,
+    "expenses": {
+     "Rent": 0.0,
+     "Utilities": 0.0,
+     "Groceries": 0.0,
+     "Transport": 0.0,
+     "Dining": 0.0,
+     "Entertainment": 0.0,
+     "Shopping": 0.0,
+     "Other": 0.0
+    },
+    "savings": 900000.0,
+    "target": null,
+    "timeline": null
+   },
+   "output": 76
+  },
+  {
+   "input": {
+    "income": 18000.0,
+    "expenses": {
+     "Rent": 2100.0,
+     "Utilities": 3100.0,
+     "Groceries": 2000.0,
+     "Transport": 2600.0,
+     "Dining": 4000.0,
+     "Entertainment": 1400.0,
+     "Shopping": 1400.0,
+     "Other": 2400.0
+    },
+    "savings": 120000.0,
+    "target": 5000000,
+    "timeline": 60
+   },
+   "output": 25
+  },
+  {
+   "input": {
+    "income": 75000.0,
+    "expenses": {
+     "Rent": 5800.0,
+     "Utilities": 2800.0,
+     "Groceries": 4200.0,
+     "Transport": 4000.0,
+     "Dining": 4300.0,
+     "Entertainment": 9300.0,
+     "Shopping": 4800.0,
+     "Other": 7100.0
+    },
+    "savings": 900000.0,
+    "target": null,
+    "timeline": null
+   },
+   "output": 92
+  },
+  {
+   "input": {
+    "income": 95000.0,
+    "expenses": {
+     "Rent": 6100.0,
+     "Utilities": 9300.0,
+     "Groceries": 14400.0,
+     "Transport": 20000.0,
+     "Dining": 21900.0,
+     "Entertainment": 12000.0,
+     "Shopping": 10000.0,
+     "Other": 13300.0
+    },
+    "savings": 50000.0,
+    "target": null,
+    "timeline": null
+   },
+   "output": 16
+  },
+  {
+   "input": {
+    "income": 180000.0,
+    "expenses": {
+     "Rent": 27700.0,
+     "Utilities": 11600.0,
+     "Groceries": 8400.0,
+     "Transport": 8200.0,
+     "Dining": 21200.0,
+     "Entertainment": 30000.0,
+     "Shopping": 9800.0,
+     "Other": 9000.0
+    },
+    "savings": 120000.0,
+    "target": 500000,
+    "timeline": 12
+   },
+   "output": 89
+  },
+  {
+   "input": {
+    "income": 250000.0,
+    "expenses": {
+     "Rent": 23100.0,
+     "Utilities": 40200.0,
+     "Groceries": 41400.0,
+     "Transport": 33800.0,
+     "Dining": 29600.0,
+     "Entertainment": 46700.0,
+     "Shopping": 14900.0,
+     "Other": 11000.0
+    },
+    "savings": 50000.0,
+    "target": 500000,
+    "timeline": 60
+   },
+   "output": 49
+  },
+  {
+   "input": {
+    "income": 180000.0,
+    "expenses": {
+     "Rent": 18500.0,
+     "Utilities": 22500.0,
+     "Groceries": 19100.0,
+     "Transport": 19300.0,
+     "Dining": 21500.0,
+     "Entertainment": 6000.0,
+     "Shopping": 8300.0,
+     "Other": 19100.0
+    },
+    "savings": 50000.0,
+    "target": null,
+    "timeline": null
+   },
+   "output": 71
+  },
+  {
+   "input": {
+    "income": 400000.0,
+    "expenses": {
+     "Rent": 0.0,
+     "Utilities": 0.0,
+     "Groceries": 0.0,
+     "Transport": 0.0,
+     "Dining": 0.0,
+     "Entertainment": 0.0,
+     "Shopping": 0.0,
+     "Other": 0.0
+    },
+    "savings": 0.0,
+    "target": 5000000,
+    "timeline": 12
+   },
+   "output": 75
+  },
+  {
+   "input": {
+    "income": 400000.0,
+    "expenses": {
+     "Rent": 56700.0,
+     "Utilities": 58600.0,
+     "Groceries": 58900.0,
+     "Transport": 39400.0,
+     "Dining": 41100.0,
+     "Entertainment": 25500.0,
+     "Shopping": 14800.0,
+     "Other": 30000.0
+    },
+    "savings": 0.0,
+    "target": 5000000,
+    "timeline": 60
+   },
+   "output": 58
+  },
+  {
+   "input": {
+    "income": 18000.0,
+    "expenses": {
+     "Rent": 3500.0,
+     "Utilities": 2600.0,
+     "Groceries": 3400.0,
+     "Transport": 3400.0,
+     "Dining": 2100.0,
+     "Entertainment": 1600.0,
+     "Shopping": 1400.0,
+     "Other": 1700.0
+    },
+    "savings": 15000.0,
+    "target": null,
+    "timeline": null
+   },
+   "output": 21
+  },
+  {
+   "input": {
+    "income": 45000.0,
+    "expenses": {
+     "Rent": 1600.0,
+     "Utilities": 6000.0,
+     "Groceries": 2200.0,
+     "Transport": 4400.0,
+     "Dining": 2800.0,
+     "Entertainment": 3600.0,
+     "Shopping": 2700.0,
+     "Other": 5900.0
+    },
+    "savings": 15000.0,
+    "target": 5000000,
+    "timeline": 60
+   },
+   "output": 65
+  },
+  {
+   "input": {
+    "income": 18000.0,
+    "expenses": {
+     "Rent": 500.0,
+     "Utilities": 1400.0,
+     "Groceries": 900.0,
+     "Transport": 700.0,
+     "Dining": 1900.0,
+     "Entertainment": 500.0,
+     "Shopping": 1800.0,
+     "Other": 1500.0
+    },
+    "savings": 900000.0,
+    "target": 5000000,
+    "timeline": 60
+   },
+   "output": 79
+  },
+  {
+   "input": {
+    "income": 400000.0,
+    "expenses": {
+     "Rent": 30300.0,
+     "Utilities": 56700.0,
+     "Groceries": 45700.0,
+     "Transport": 17600.0,
+     "Dining": 70900.0,
+     "Entertainment": 53400.0,
+     "Shopping": 50100.0,
+     "Other": 34300.0
+    },
+    "savings": 0.0,
+    "target": 1500000,
+    "timeline": 36
+   },
+   "output": 47
+  },
+  {
+   "input": {
+    "income": 18000.0,
+    "expenses": {
+     "Rent": 500.0,
+     "Utilities": 1000.0,
+     "Groceries": 800.0,
+     "Transport": 1100.0,
+     "Dining": 600.0,
+     "Entertainment": 1200.0,
+     "Shopping": 600.0,
+     "Other": 1200.0
+    },
+    "savings": 15000.0,
+    "target": 100000,
+    "timeline": 6
+   },
+   "output": 79
+  },
+  {
+   "input": {
+    "income": 45000.0,
+    "expenses": {
+     "Rent": 0.0,
+     "Utilities": 0.0,
+     "Groceries": 0.0,
+     "Transport": 0.0,
+     "Dining": 0.0,
+     "Entertainment": 0.0,
+     "Shopping": 0.0,
+     "Other": 0.0
+    },
+    "savings": 0.0,
+    "target": 100000,
+    "timeline": 36
+   },
+   "output": 86
+  },
+  {
+   "input": {
+    "income": 60000.0,
+    "expenses": {
+     "Rent": 3200.0,
+     "Utilities": 10000.0,
+     "Groceries": 2500.0,
+     "Transport": 7900.0,
+     "Dining": 12100.0,
+     "Entertainment": 8900.0,
+     "Shopping": 8300.0,
+     "Other": 8100.0
+    },
+    "savings": 0.0,
+    "target": 100000,
+    "timeline": 36
+   },
+   "output": 15
+  }
+ ],
+ "rule_tips": [
+  {
+   "input": {
+    "income": 75000.0,
+    "expenses": {
+     "Rent": 0.0,
+     "Utilities": 0.0,
+     "Groceries": 0.0,
+     "Transport": 0.0,
+     "Dining": 0.0,
+     "Entertainment": 0.0,
+     "Shopping": 0.0,
+     "Other": 0.0
+    },
+    "savings": 15000.0,
+    "target": 500000,
+    "timeline": 36
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 100.0% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Rent' is your largest expense: Rs0 (0% of income). A 10% cut saves Rs0/mo \u2014 Rs0/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.0 months. Target: Rs0 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal achievable: need Rs13,472/mo, have Rs75,000/mo. Rs61,528 surplus remaining for additional wealth creation."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 0.0,
+    "expenses": {
+     "Rent": 8100.0,
+     "Utilities": 11600.0,
+     "Groceries": 5900.0,
+     "Transport": 3800.0,
+     "Dining": 7400.0,
+     "Entertainment": 11200.0,
+     "Shopping": 7400.0,
+     "Other": 5600.0
+    },
+    "savings": 50000.0,
+    "target": 500000,
+    "timeline": 60
+   },
+   "output": [
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83d\udea8",
+     "txt": "Critical overspend \u2014 Rs61,000/month deficit. You are draining savings. Cut discretionary spend immediately."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Utilities' is your largest expense: Rs11,600 (0% of income). A 10% cut saves Rs1,160/mo \u2014 Rs13,920/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.8 months. Target: Rs366,000 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    },
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal at risk: need Rs7,500/mo but only Rs-61,000 available. Gap: Rs68,500/mo. Extend timeline or increase income."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 32000.0,
+    "expenses": {
+     "Rent": 2300.0,
+     "Utilities": 1600.0,
+     "Groceries": 1900.0,
+     "Transport": 1700.0,
+     "Dining": 600.0,
+     "Entertainment": 1200.0,
+     "Shopping": 2300.0,
+     "Other": 2300.0
+    },
+    "savings": 2500000.0,
+    "target": 5000000,
+    "timeline": 60
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 56.6% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Rent' is your largest expense: Rs2,300 (7% of income). A 10% cut saves Rs230/mo \u2014 Rs2,760/yr."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Solid 179.9-month emergency fund. Surplus beyond 6 months should go into equity SIPs."
+    },
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal at risk: need Rs41,667/mo but only Rs18,100 available. Gap: Rs23,567/mo. Extend timeline or increase income."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 60000.0,
+    "expenses": {
+     "Rent": 3800.0,
+     "Utilities": 1200.0,
+     "Groceries": 1200.0,
+     "Transport": 2200.0,
+     "Dining": 4100.0,
+     "Entertainment": 3300.0,
+     "Shopping": 1700.0,
+     "Other": 3800.0
+    },
+    "savings": 300000.0,
+    "target": 5000000,
+    "timeline": null
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 64.5% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Dining' is your largest expense: Rs4,100 (7% of income). A 10% cut saves Rs410/mo \u2014 Rs4,920/yr."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Solid 14.1-month emergency fund. Surplus beyond 6 months should go into equity SIPs."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 95000.0,
+    "expenses": {
+     "Rent": 3500.0,
+     "Utilities": 6700.0,
+     "Groceries": 4700.0,
+     "Transport": 4900.0,
+     "Dining": 7300.0,
+     "Entertainment": 3200.0,
+     "Shopping": 7700.0,
+     "Other": 7000.0
+    },
+    "savings": 0.0,
+    "target": 500000,
+    "timeline": 12
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 52.6% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Shopping' is your largest expense: Rs7,700 (8% of income). A 10% cut saves Rs770/mo \u2014 Rs9,240/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.0 months. Target: Rs270,000 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal achievable: need Rs41,667/mo, have Rs50,000/mo. Rs8,333 surplus remaining for additional wealth creation."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 75000.0,
+    "expenses": {
+     "Rent": 7500.0,
+     "Utilities": 7500.0,
+     "Groceries": 8500.0,
+     "Transport": 3300.0,
+     "Dining": 8700.0,
+     "Entertainment": 3000.0,
+     "Shopping": 2600.0,
+     "Other": 3900.0
+    },
+    "savings": 300000.0,
+    "target": 5000000,
+    "timeline": 60
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 40.0% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Dining' is your largest expense: Rs8,700 (12% of income). A 10% cut saves Rs870/mo \u2014 Rs10,440/yr."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Solid 6.7-month emergency fund. Surplus beyond 6 months should go into equity SIPs."
+    },
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal at risk: need Rs78,333/mo but only Rs30,000 available. Gap: Rs48,333/mo. Extend timeline or increase income."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 95000.0,
+    "expenses": {
+     "Rent": 11700.0,
+     "Utilities": 18700.0,
+     "Groceries": 14800.0,
+     "Transport": 16100.0,
+     "Dining": 12500.0,
+     "Entertainment": 7600.0,
+     "Shopping": 14300.0,
+     "Other": 23100.0
+    },
+    "savings": 900000.0,
+    "target": 100000,
+    "timeline": 6
+   },
+   "output": [
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83d\udea8",
+     "txt": "Critical overspend \u2014 Rs23,800/month deficit. You are draining savings. Cut discretionary spend immediately."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Other' is your largest expense: Rs23,100 (24% of income). A 10% cut saves Rs2,310/mo \u2014 Rs27,720/yr."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Solid 7.6-month emergency fund. Surplus beyond 6 months should go into equity SIPs."
+    },
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal at risk: need Rs0/mo but only Rs-23,800 available. Gap: Rs23,800/mo. Extend timeline or increase income."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 400000.0,
+    "expenses": {
+     "Rent": 0.0,
+     "Utilities": 0.0,
+     "Groceries": 0.0,
+     "Transport": 0.0,
+     "Dining": 0.0,
+     "Entertainment": 0.0,
+     "Shopping": 0.0,
+     "Other": 0.0
+    },
+    "savings": 900000.0,
+    "target": 500000,
+    "timeline": 60
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 100.0% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Rent' is your largest expense: Rs0 (0% of income). A 10% cut saves Rs0/mo \u2014 Rs0/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.0 months. Target: Rs0 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal achievable: need Rs0/mo, have Rs400,000/mo. Rs400,000 surplus remaining for additional wealth creation."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 180000.0,
+    "expenses": {
+     "Rent": 17800.0,
+     "Utilities": 16100.0,
+     "Groceries": 7500.0,
+     "Transport": 7400.0,
+     "Dining": 18000.0,
+     "Entertainment": 17800.0,
+     "Shopping": 14400.0,
+     "Other": 6500.0
+    },
+    "savings": 300000.0,
+    "target": 500000,
+    "timeline": 12
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 41.4% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Dining' is your largest expense: Rs18,000 (10% of income). A 10% cut saves Rs1,800/mo \u2014 Rs21,600/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 2.8 months. Target: Rs633,000 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal achievable: need Rs16,667/mo, have Rs74,500/mo. Rs57,833 surplus remaining for additional wealth creation."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 250000.0,
+    "expenses": {
+     "Rent": 20500.0,
+     "Utilities": 24400.0,
+     "Groceries": 28200.0,
+     "Transport": 37400.0,
+     "Dining": 43900.0,
+     "Entertainment": 21900.0,
+     "Shopping": 14500.0,
+     "Other": 20600.0
+    },
+    "savings": 15000.0,
+    "target": 5000000,
+    "timeline": 12
+   },
+   "output": [
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udcca",
+     "txt": "Savings rate 15.4% \u2014 below 20% benchmark. Rs11,400/mo gap. Find one category to trim."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Dining' is your largest expense: Rs43,900 (18% of income). A 10% cut saves Rs4,390/mo \u2014 Rs52,680/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.1 months. Target: Rs1,268,400 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    },
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal at risk: need Rs415,417/mo but only Rs38,600 available. Gap: Rs376,817/mo. Extend timeline or increase income."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 60000.0,
+    "expenses": {
+     "Rent": 7500.0,
+     "Utilities": 6700.0,
+     "Groceries": 4700.0,
+     "Transport": 7300.0,
+     "Dining": 11100.0,
+     "Entertainment": 12700.0,
+     "Shopping": 8800.0,
+     "Other": 11200.0
+    },
+    "savings": 300000.0,
+    "target": 1500000,
+    "timeline": null
+   },
+   "output": [
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83d\udea8",
+     "txt": "Critical overspend \u2014 Rs10,000/month deficit. You are draining savings. Cut discretionary spend immediately."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Entertainment' is your largest expense: Rs12,700 (21% of income). A 10% cut saves Rs1,270/mo \u2014 Rs15,240/yr."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "4.3-month buffer. Push to 6 months (Rs420,000). You're Rs120,000 away."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 120000.0,
+    "expenses": {
+     "Rent": 21000.0,
+     "Utilities": 8500.0,
+     "Groceries": 21800.0,
+     "Transport": 22700.0,
+     "Dining": 9000.0,
+     "Entertainment": 10500.0,
+     "Shopping": 13800.0,
+     "Other": 18400.0
+    },
+    "savings": 900000.0,
+    "target": 100000,
+    "timeline": null
+   },
+   "output": [
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83d\udea8",
+     "txt": "Critical overspend \u2014 Rs5,700/month deficit. You are draining savings. Cut discretionary spend immediately."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Transport' is your largest expense: Rs22,700 (19% of income). A 10% cut saves Rs2,270/mo \u2014 Rs27,240/yr."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Solid 7.2-month emergency fund. Surplus beyond 6 months should go into equity SIPs."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 32000.0,
+    "expenses": {
+     "Rent": 3200.0,
+     "Utilities": 3300.0,
+     "Groceries": 5600.0,
+     "Transport": 4000.0,
+     "Dining": 1700.0,
+     "Entertainment": 5100.0,
+     "Shopping": 5800.0,
+     "Other": 4100.0
+    },
+    "savings": 2500000.0,
+    "target": null,
+    "timeline": null
+   },
+   "output": [
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83d\udea8",
+     "txt": "Critical overspend \u2014 Rs800/month deficit. You are draining savings. Cut discretionary spend immediately."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Shopping' is your largest expense: Rs5,800 (18% of income). A 10% cut saves Rs580/mo \u2014 Rs6,960/yr."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Solid 76.2-month emergency fund. Surplus beyond 6 months should go into equity SIPs."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 32000.0,
+    "expenses": {
+     "Rent": 3200.0,
+     "Utilities": 2600.0,
+     "Groceries": 4600.0,
+     "Transport": 1100.0,
+     "Dining": 3600.0,
+     "Entertainment": 3700.0,
+     "Shopping": 4800.0,
+     "Other": 1200.0
+    },
+    "savings": 15000.0,
+    "target": null,
+    "timeline": null
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 22.5% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Shopping' is your largest expense: Rs4,800 (15% of income). A 10% cut saves Rs480/mo \u2014 Rs5,760/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.6 months. Target: Rs148,800 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 400000.0,
+    "expenses": {
+     "Rent": 0.0,
+     "Utilities": 0.0,
+     "Groceries": 0.0,
+     "Transport": 0.0,
+     "Dining": 0.0,
+     "Entertainment": 0.0,
+     "Shopping": 0.0,
+     "Other": 0.0
+    },
+    "savings": 900000.0,
+    "target": null,
+    "timeline": null
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 100.0% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Rent' is your largest expense: Rs0 (0% of income). A 10% cut saves Rs0/mo \u2014 Rs0/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.0 months. Target: Rs0 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 18000.0,
+    "expenses": {
+     "Rent": 2100.0,
+     "Utilities": 3100.0,
+     "Groceries": 2000.0,
+     "Transport": 2600.0,
+     "Dining": 4000.0,
+     "Entertainment": 1400.0,
+     "Shopping": 1400.0,
+     "Other": 2400.0
+    },
+    "savings": 120000.0,
+    "target": 5000000,
+    "timeline": 60
+   },
+   "output": [
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83d\udea8",
+     "txt": "Critical overspend \u2014 Rs1,000/month deficit. You are draining savings. Cut discretionary spend immediately."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Dining' is your largest expense: Rs4,000 (22% of income). A 10% cut saves Rs400/mo \u2014 Rs4,800/yr."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Solid 6.3-month emergency fund. Surplus beyond 6 months should go into equity SIPs."
+    },
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal at risk: need Rs81,333/mo but only Rs-1,000 available. Gap: Rs82,333/mo. Extend timeline or increase income."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 75000.0,
+    "expenses": {
+     "Rent": 5800.0,
+     "Utilities": 2800.0,
+     "Groceries": 4200.0,
+     "Transport": 4000.0,
+     "Dining": 4300.0,
+     "Entertainment": 9300.0,
+     "Shopping": 4800.0,
+     "Other": 7100.0
+    },
+    "savings": 900000.0,
+    "target": null,
+    "timeline": null
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 43.6% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Entertainment' is your largest expense: Rs9,300 (12% of income). A 10% cut saves Rs930/mo \u2014 Rs11,160/yr."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Solid 21.3-month emergency fund. Surplus beyond 6 months should go into equity SIPs."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 95000.0,
+    "expenses": {
+     "Rent": 6100.0,
+     "Utilities": 9300.0,
+     "Groceries": 14400.0,
+     "Transport": 20000.0,
+     "Dining": 21900.0,
+     "Entertainment": 12000.0,
+     "Shopping": 10000.0,
+     "Other": 13300.0
+    },
+    "savings": 50000.0,
+    "target": null,
+    "timeline": null
+   },
+   "output": [
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83d\udea8",
+     "txt": "Critical overspend \u2014 Rs12,000/month deficit. You are draining savings. Cut discretionary spend immediately."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Dining' is your largest expense: Rs21,900 (23% of income). A 10% cut saves Rs2,190/mo \u2014 Rs26,280/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.5 months. Target: Rs642,000 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 180000.0,
+    "expenses": {
+     "Rent": 27700.0,
+     "Utilities": 11600.0,
+     "Groceries": 8400.0,
+     "Transport": 8200.0,
+     "Dining": 21200.0,
+     "Entertainment": 30000.0,
+     "Shopping": 9800.0,
+     "Other": 9000.0
+    },
+    "savings": 120000.0,
+    "target": 500000,
+    "timeline": 12
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 30.1% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Entertainment' is your largest expense: Rs30,000 (17% of income). A 10% cut saves Rs3,000/mo \u2014 Rs36,000/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 1.0 months. Target: Rs755,400 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal achievable: need Rs31,667/mo, have Rs54,100/mo. Rs22,433 surplus remaining for additional wealth creation."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 250000.0,
+    "expenses": {
+     "Rent": 23100.0,
+     "Utilities": 40200.0,
+     "Groceries": 41400.0,
+     "Transport": 33800.0,
+     "Dining": 29600.0,
+     "Entertainment": 46700.0,
+     "Shopping": 14900.0,
+     "Other": 11000.0
+    },
+    "savings": 50000.0,
+    "target": 500000,
+    "timeline": 60
+   },
+   "output": [
+    {
+     "cls": "tip-warn",
+     "ico": "\u26a0\ufe0f",
+     "txt": "Savings rate 3.7% is dangerously low. Target 20% = Rs50,000/mo. Gap to close: Rs40,700."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Entertainment' is your largest expense: Rs46,700 (19% of income). A 10% cut saves Rs4,670/mo \u2014 Rs56,040/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.2 months. Target: Rs1,444,200 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal achievable: need Rs7,500/mo, have Rs9,300/mo. Rs1,800 surplus remaining for additional wealth creation."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 180000.0,
+    "expenses": {
+     "Rent": 18500.0,
+     "Utilities": 22500.0,
+     "Groceries": 19100.0,
+     "Transport": 19300.0,
+     "Dining": 21500.0,
+     "Entertainment": 6000.0,
+     "Shopping": 8300.0,
+     "Other": 19100.0
+    },
+    "savings": 50000.0,
+    "target": null,
+    "timeline": null
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 25.4% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Utilities' is your largest expense: Rs22,500 (12% of income). A 10% cut saves Rs2,250/mo \u2014 Rs27,000/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.4 months. Target: Rs805,800 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 400000.0,
+    "expenses": {
+     "Rent": 0.0,
+     "Utilities": 0.0,
+     "Groceries": 0.0,
+     "Transport": 0.0,
+     "Dining": 0.0,
+     "Entertainment": 0.0,
+     "Shopping": 0.0,
+     "Other": 0.0
+    },
+    "savings": 0.0,
+    "target": 5000000,
+    "timeline": 12
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 100.0% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Rent' is your largest expense: Rs0 (0% of income). A 10% cut saves Rs0/mo \u2014 Rs0/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.0 months. Target: Rs0 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    },
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal at risk: need Rs416,667/mo but only Rs400,000 available. Gap: Rs16,667/mo. Extend timeline or increase income."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 400000.0,
+    "expenses": {
+     "Rent": 56700.0,
+     "Utilities": 58600.0,
+     "Groceries": 58900.0,
+     "Transport": 39400.0,
+     "Dining": 41100.0,
+     "Entertainment": 25500.0,
+     "Shopping": 14800.0,
+     "Other": 30000.0
+    },
+    "savings": 0.0,
+    "target": 5000000,
+    "timeline": 60
+   },
+   "output": [
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udcca",
+     "txt": "Savings rate 18.8% \u2014 below 20% benchmark. Rs5,000/mo gap. Find one category to trim."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Groceries' is your largest expense: Rs58,900 (15% of income). A 10% cut saves Rs5,890/mo \u2014 Rs70,680/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.0 months. Target: Rs1,950,000 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    },
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal at risk: need Rs83,333/mo but only Rs75,000 available. Gap: Rs8,333/mo. Extend timeline or increase income."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 18000.0,
+    "expenses": {
+     "Rent": 3500.0,
+     "Utilities": 2600.0,
+     "Groceries": 3400.0,
+     "Transport": 3400.0,
+     "Dining": 2100.0,
+     "Entertainment": 1600.0,
+     "Shopping": 1400.0,
+     "Other": 1700.0
+    },
+    "savings": 15000.0,
+    "target": null,
+    "timeline": null
+   },
+   "output": [
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83d\udea8",
+     "txt": "Critical overspend \u2014 Rs1,700/month deficit. You are draining savings. Cut discretionary spend immediately."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Rent' is your largest expense: Rs3,500 (19% of income). A 10% cut saves Rs350/mo \u2014 Rs4,200/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.8 months. Target: Rs118,200 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 45000.0,
+    "expenses": {
+     "Rent": 1600.0,
+     "Utilities": 6000.0,
+     "Groceries": 2200.0,
+     "Transport": 4400.0,
+     "Dining": 2800.0,
+     "Entertainment": 3600.0,
+     "Shopping": 2700.0,
+     "Other": 5900.0
+    },
+    "savings": 15000.0,
+    "target": 5000000,
+    "timeline": 60
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 35.1% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Utilities' is your largest expense: Rs6,000 (13% of income). A 10% cut saves Rs600/mo \u2014 Rs7,200/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.5 months. Target: Rs175,200 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    },
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal at risk: need Rs83,083/mo but only Rs15,800 available. Gap: Rs67,283/mo. Extend timeline or increase income."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 18000.0,
+    "expenses": {
+     "Rent": 500.0,
+     "Utilities": 1400.0,
+     "Groceries": 900.0,
+     "Transport": 700.0,
+     "Dining": 1900.0,
+     "Entertainment": 500.0,
+     "Shopping": 1800.0,
+     "Other": 1500.0
+    },
+    "savings": 900000.0,
+    "target": 5000000,
+    "timeline": 60
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 48.9% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Dining' is your largest expense: Rs1,900 (11% of income). A 10% cut saves Rs190/mo \u2014 Rs2,280/yr."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Solid 97.8-month emergency fund. Surplus beyond 6 months should go into equity SIPs."
+    },
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal at risk: need Rs68,333/mo but only Rs8,800 available. Gap: Rs59,533/mo. Extend timeline or increase income."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 400000.0,
+    "expenses": {
+     "Rent": 30300.0,
+     "Utilities": 56700.0,
+     "Groceries": 45700.0,
+     "Transport": 17600.0,
+     "Dining": 70900.0,
+     "Entertainment": 53400.0,
+     "Shopping": 50100.0,
+     "Other": 34300.0
+    },
+    "savings": 0.0,
+    "target": 1500000,
+    "timeline": 36
+   },
+   "output": [
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udcca",
+     "txt": "Savings rate 10.2% \u2014 below 20% benchmark. Rs39,000/mo gap. Find one category to trim."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Dining' is your largest expense: Rs70,900 (18% of income). A 10% cut saves Rs7,090/mo \u2014 Rs85,080/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.0 months. Target: Rs2,154,000 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    },
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal at risk: need Rs41,667/mo but only Rs41,000 available. Gap: Rs667/mo. Extend timeline or increase income."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 18000.0,
+    "expenses": {
+     "Rent": 500.0,
+     "Utilities": 1000.0,
+     "Groceries": 800.0,
+     "Transport": 1100.0,
+     "Dining": 600.0,
+     "Entertainment": 1200.0,
+     "Shopping": 600.0,
+     "Other": 1200.0
+    },
+    "savings": 15000.0,
+    "target": 100000,
+    "timeline": 6
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 61.1% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Entertainment' is your largest expense: Rs1,200 (7% of income). A 10% cut saves Rs120/mo \u2014 Rs1,440/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 2.1 months. Target: Rs42,000 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    },
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal at risk: need Rs14,167/mo but only Rs11,000 available. Gap: Rs3,167/mo. Extend timeline or increase income."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 45000.0,
+    "expenses": {
+     "Rent": 0.0,
+     "Utilities": 0.0,
+     "Groceries": 0.0,
+     "Transport": 0.0,
+     "Dining": 0.0,
+     "Entertainment": 0.0,
+     "Shopping": 0.0,
+     "Other": 0.0
+    },
+    "savings": 0.0,
+    "target": 100000,
+    "timeline": 36
+   },
+   "output": [
+    {
+     "cls": "tip-ok",
+     "ico": "\u2705",
+     "txt": "Strong 100.0% savings rate. Step up SIP by 10% annually to maximise compounding."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Rent' is your largest expense: Rs0 (0% of income). A 10% cut saves Rs0/mo \u2014 Rs0/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.0 months. Target: Rs0 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    },
+    {
+     "cls": "tip-ok",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal achievable: need Rs2,778/mo, have Rs45,000/mo. Rs42,222 surplus remaining for additional wealth creation."
+    }
+   ]
+  },
+  {
+   "input": {
+    "income": 60000.0,
+    "expenses": {
+     "Rent": 3200.0,
+     "Utilities": 10000.0,
+     "Groceries": 2500.0,
+     "Transport": 7900.0,
+     "Dining": 12100.0,
+     "Entertainment": 8900.0,
+     "Shopping": 8300.0,
+     "Other": 8100.0
+    },
+    "savings": 0.0,
+    "target": 100000,
+    "timeline": 36
+   },
+   "output": [
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83d\udea8",
+     "txt": "Critical overspend \u2014 Rs1,000/month deficit. You are draining savings. Cut discretionary spend immediately."
+    },
+    {
+     "cls": "tip-info",
+     "ico": "\ud83d\udd0d",
+     "txt": "'Dining' is your largest expense: Rs12,100 (20% of income). A 10% cut saves Rs1,210/mo \u2014 Rs14,520/yr."
+    },
+    {
+     "cls": "tip-warn",
+     "ico": "\ud83d\udee1\ufe0f",
+     "txt": "Emergency fund covers only 0.0 months. Target: Rs366,000 (6 months). Park in a liquid fund \u2014 no equity SIP until this is built."
+    },
+    {
+     "cls": "tip-bad",
+     "ico": "\ud83c\udfaf",
+     "txt": "Goal at risk: need Rs2,778/mo but only Rs-1,000 available. Gap: Rs3,778/mo. Extend timeline or increase income."
+    }
+   ]
+  }
+ ],
+ "sip": [
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.0,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.0,
+    "years": 1
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.0,
+    "years": 3
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.0,
+    "years": 10
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.0,
+    "years": 2.5
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.0,
+    "years": 30
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.08,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.08,
+    "years": 1
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.08,
+    "years": 3
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.08,
+    "years": 10
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.08,
+    "years": 2.5
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.08,
+    "years": 30
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.1,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.1,
+    "years": 1
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.1,
+    "years": 3
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.1,
+    "years": 10
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.1,
+    "years": 2.5
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.1,
+    "years": 30
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.12,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.12,
+    "years": 1
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.12,
+    "years": 3
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.12,
+    "years": 10
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.12,
+    "years": 2.5
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.12,
+    "years": 30
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.15,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.15,
+    "years": 1
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.15,
+    "years": 3
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.15,
+    "years": 10
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.15,
+    "years": 2.5
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 0,
+    "rate": 0.15,
+    "years": 30
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.0,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.0,
+    "years": 1
+   },
+   "output": 6000
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.0,
+    "years": 3
+   },
+   "output": 18000
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.0,
+    "years": 10
+   },
+   "output": 60000
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.0,
+    "years": 2.5
+   },
+   "output": 15000
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.0,
+    "years": 30
+   },
+   "output": 180000
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.08,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.08,
+    "years": 1
+   },
+   "output": 6266.462763966989
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.08,
+    "years": 3
+   },
+   "output": 20402.897397359127
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.08,
+    "years": 10
+   },
+   "output": 92082.83770812565
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.08,
+    "years": 2.5
+   },
+   "output": 16654.723149419875
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.08,
+    "years": 30
+   },
+   "output": 750147.5891605456
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.1,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.1,
+    "years": 1
+   },
+   "output": 6335.140580198457
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.1,
+    "years": 3
+   },
+   "output": 21065.001466339058
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.1,
+    "years": 10
+   },
+   "output": 103276.01019716574
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.1,
+    "years": 2.5
+   },
+   "output": 17103.105791735663
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.1,
+    "years": 30
+   },
+   "output": 1139662.6620846805
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.12,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.12,
+    "years": 1
+   },
+   "output": 6404.664021664473
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.12,
+    "years": 3
+   },
+   "output": 21753.82357137484
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.12,
+    "years": 10
+   },
+   "output": 116169.53817597026
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.12,
+    "years": 2.5
+   },
+   "output": 17566.370224311755
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.12,
+    "years": 30
+   },
+   "output": 1764956.8870480943
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.15,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.15,
+    "years": 1
+   },
+   "output": 6510.557967781423
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.15,
+    "years": 3
+   },
+   "output": 22839.724658454987
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.15,
+    "years": 10
+   },
+   "output": 139328.6357720385
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.15,
+    "years": 2.5
+   },
+   "output": 18290.3410802894
+  },
+  {
+   "input": {
+    "monthly": 500,
+    "rate": 0.15,
+    "years": 30
+   },
+   "output": 3504910.3029947686
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.0,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.0,
+    "years": 1
+   },
+   "output": 24000
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.0,
+    "years": 3
+   },
+   "output": 72000
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.0,
+    "years": 10
+   },
+   "output": 240000
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.0,
+    "years": 2.5
+   },
+   "output": 60000
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.0,
+    "years": 30
+   },
+   "output": 720000
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.08,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.08,
+    "years": 1
+   },
+   "output": 25065.851055867955
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.08,
+    "years": 3
+   },
+   "output": 81611.58958943651
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.08,
+    "years": 10
+   },
+   "output": 368331.3508325026
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.08,
+    "years": 2.5
+   },
+   "output": 66618.8925976795
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.08,
+    "years": 30
+   },
+   "output": 3000590.3566421825
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.1,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.1,
+    "years": 1
+   },
+   "output": 25340.56232079383
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.1,
+    "years": 3
+   },
+   "output": 84260.00586535623
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.1,
+    "years": 10
+   },
+   "output": 413104.04078866297
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.1,
+    "years": 2.5
+   },
+   "output": 68412.42316694265
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.1,
+    "years": 30
+   },
+   "output": 4558650.648338722
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.12,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.12,
+    "years": 1
+   },
+   "output": 25618.65608665789
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.12,
+    "years": 3
+   },
+   "output": 87015.29428549936
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.12,
+    "years": 10
+   },
+   "output": 464678.15270388103
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.12,
+    "years": 2.5
+   },
+   "output": 70265.48089724702
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.12,
+    "years": 30
+   },
+   "output": 7059827.548192377
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.15,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.15,
+    "years": 1
+   },
+   "output": 26042.231871125692
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.15,
+    "years": 3
+   },
+   "output": 91358.89863381995
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.15,
+    "years": 10
+   },
+   "output": 557314.543088154
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.15,
+    "years": 2.5
+   },
+   "output": 73161.3643211576
+  },
+  {
+   "input": {
+    "monthly": 2000,
+    "rate": 0.15,
+    "years": 30
+   },
+   "output": 14019641.211979074
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.0,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.0,
+    "years": 1
+   },
+   "output": 60000
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.0,
+    "years": 3
+   },
+   "output": 180000
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.0,
+    "years": 10
+   },
+   "output": 600000
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.0,
+    "years": 2.5
+   },
+   "output": 150000
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.0,
+    "years": 30
+   },
+   "output": 1800000
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.08,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.08,
+    "years": 1
+   },
+   "output": 62664.62763966988
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.08,
+    "years": 3
+   },
+   "output": 204028.97397359126
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.08,
+    "years": 10
+   },
+   "output": 920828.3770812565
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.08,
+    "years": 2.5
+   },
+   "output": 166547.23149419876
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.08,
+    "years": 30
+   },
+   "output": 7501475.891605456
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.1,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.1,
+    "years": 1
+   },
+   "output": 63351.405801984576
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.1,
+    "years": 3
+   },
+   "output": 210650.01466339058
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.1,
+    "years": 10
+   },
+   "output": 1032760.1019716574
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.1,
+    "years": 2.5
+   },
+   "output": 171031.05791735664
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.1,
+    "years": 30
+   },
+   "output": 11396626.620846806
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.12,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.12,
+    "years": 1
+   },
+   "output": 64046.64021664473
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.12,
+    "years": 3
+   },
+   "output": 217538.2357137484
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.12,
+    "years": 10
+   },
+   "output": 1161695.3817597027
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.12,
+    "years": 2.5
+   },
+   "output": 175663.70224311756
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.12,
+    "years": 30
+   },
+   "output": 17649568.870480943
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.15,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.15,
+    "years": 1
+   },
+   "output": 65105.57967781423
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.15,
+    "years": 3
+   },
+   "output": 228397.24658454987
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.15,
+    "years": 10
+   },
+   "output": 1393286.357720385
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.15,
+    "years": 2.5
+   },
+   "output": 182903.410802894
+  },
+  {
+   "input": {
+    "monthly": 5000,
+    "rate": 0.15,
+    "years": 30
+   },
+   "output": 35049103.02994768
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.0,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.0,
+    "years": 1
+   },
+   "output": 150000
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.0,
+    "years": 3
+   },
+   "output": 450000
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.0,
+    "years": 10
+   },
+   "output": 1500000
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.0,
+    "years": 2.5
+   },
+   "output": 375000
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.0,
+    "years": 30
+   },
+   "output": 4500000
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.08,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.08,
+    "years": 1
+   },
+   "output": 156661.5690991747
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.08,
+    "years": 3
+   },
+   "output": 510072.43493397813
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.08,
+    "years": 10
+   },
+   "output": 2302070.9427031414
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.08,
+    "years": 2.5
+   },
+   "output": 416368.07873549685
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.08,
+    "years": 30
+   },
+   "output": 18753689.72901364
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.1,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.1,
+    "years": 1
+   },
+   "output": 158378.51450496144
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.1,
+    "years": 3
+   },
+   "output": 526625.0366584765
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.1,
+    "years": 10
+   },
+   "output": 2581900.2549291435
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.1,
+    "years": 2.5
+   },
+   "output": 427577.6447933915
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.1,
+    "years": 30
+   },
+   "output": 28491566.552117012
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.12,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.12,
+    "years": 1
+   },
+   "output": 160116.60054161184
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.12,
+    "years": 3
+   },
+   "output": 543845.5892843711
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.12,
+    "years": 10
+   },
+   "output": 2904238.4543992565
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.12,
+    "years": 2.5
+   },
+   "output": 439159.25560779386
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.12,
+    "years": 30
+   },
+   "output": 44123922.17620236
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.15,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.15,
+    "years": 1
+   },
+   "output": 162763.94919453558
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.15,
+    "years": 3
+   },
+   "output": 570993.1164613747
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.15,
+    "years": 10
+   },
+   "output": 3483215.894300963
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.15,
+    "years": 2.5
+   },
+   "output": 457258.52700723504
+  },
+  {
+   "input": {
+    "monthly": 12500,
+    "rate": 0.15,
+    "years": 30
+   },
+   "output": 87622757.57486922
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.0,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.0,
+    "years": 1
+   },
+   "output": 600000
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.0,
+    "years": 3
+   },
+   "output": 1800000
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.0,
+    "years": 10
+   },
+   "output": 6000000
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.0,
+    "years": 2.5
+   },
+   "output": 1500000
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.0,
+    "years": 30
+   },
+   "output": 18000000
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.08,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.08,
+    "years": 1
+   },
+   "output": 626646.2763966988
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.08,
+    "years": 3
+   },
+   "output": 2040289.7397359125
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.08,
+    "years": 10
+   },
+   "output": 9208283.770812565
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.08,
+    "years": 2.5
+   },
+   "output": 1665472.3149419874
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.08,
+    "years": 30
+   },
+   "output": 75014758.91605456
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.1,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.1,
+    "years": 1
+   },
+   "output": 633514.0580198457
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.1,
+    "years": 3
+   },
+   "output": 2106500.146633906
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.1,
+    "years": 10
+   },
+   "output": 10327601.019716574
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.1,
+    "years": 2.5
+   },
+   "output": 1710310.579173566
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.1,
+    "years": 30
+   },
+   "output": 113966266.20846805
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.12,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.12,
+    "years": 1
+   },
+   "output": 640466.4021664474
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.12,
+    "years": 3
+   },
+   "output": 2175382.3571374845
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.12,
+    "years": 10
+   },
+   "output": 11616953.817597026
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.12,
+    "years": 2.5
+   },
+   "output": 1756637.0224311755
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.12,
+    "years": 30
+   },
+   "output": 176495688.70480943
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.15,
+    "years": 0
+   },
+   "output": 0.0
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.15,
+    "years": 1
+   },
+   "output": 651055.7967781423
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.15,
+    "years": 3
+   },
+   "output": 2283972.4658454987
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.15,
+    "years": 10
+   },
+   "output": 13932863.577203851
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.15,
+    "years": 2.5
+   },
+   "output": 1829034.1080289402
+  },
+  {
+   "input": {
+    "monthly": 50000,
+    "rate": 0.15,
+    "years": 30
+   },
+   "output": 350491030.29947686
+  }
+ ],
+ "tax_legacy": [
+  {
+   "input": {
+    "annual_income": 0,
+    "deductions": {}
+   },
+   "output": {
+    "taxable_new": 0,
+    "taxable_old": 0,
+    "tax_new": 0.0,
+    "tax_old": 0.0,
+    "savings": 0.0,
+    "better": "new",
+    "monthly_new": 0.0,
+    "monthly_old": 0.0
+   }
+  },
+  {
+   "input": {
+    "annual_income": 0,
+    "deductions": {
+     "80c": 150000
+    }
+   },
+   "output": {
+    "taxable_new": 0,
+    "taxable_old": 0,
+    "tax_new": 0.0,
+    "tax_old": 0.0,
+    "savings": 0.0,
+    "better": "new",
+    "monthly_new": 0.0,
+    "monthly_old": 0.0
+   }
+  },
+  {
+   "input": {
+    "annual_income": 0,
+    "deductions": {
+     "80c": 200000,
+     "80ccd1b": 50000,
+     "80d_self": 25000,
+     "80d_parents": 50000,
+     "hra": 120000
+    }
+   },
+   "output": {
+    "taxable_new": 0,
+    "taxable_old": 0,
+    "tax_new": 0.0,
+    "tax_old": 0.0,
+    "savings": 0.0,
+    "better": "new",
+    "monthly_new": 0.0,
+    "monthly_old": 0.0
+   }
+  },
+  {
+   "input": {
+    "annual_income": 300000,
+    "deductions": {}
+   },
+   "output": {
+    "taxable_new": 225000,
+    "taxable_old": 250000,
+    "tax_new": 0.0,
+    "tax_old": 0.0,
+    "savings": 0.0,
+    "better": "new",
+    "monthly_new": 0.0,
+    "monthly_old": 0.0
+   }
+  },
+  {
+   "input": {
+    "annual_income": 300000,
+    "deductions": {
+     "80c": 150000
+    }
+   },
+   "output": {
+    "taxable_new": 225000,
+    "taxable_old": 100000,
+    "tax_new": 0.0,
+    "tax_old": 0.0,
+    "savings": 0.0,
+    "better": "new",
+    "monthly_new": 0.0,
+    "monthly_old": 0.0
+   }
+  },
+  {
+   "input": {
+    "annual_income": 300000,
+    "deductions": {
+     "80c": 200000,
+     "80ccd1b": 50000,
+     "80d_self": 25000,
+     "80d_parents": 50000,
+     "hra": 120000
+    }
+   },
+   "output": {
+    "taxable_new": 225000,
+    "taxable_old": 0,
+    "tax_new": 0.0,
+    "tax_old": 0.0,
+    "savings": 0.0,
+    "better": "new",
+    "monthly_new": 0.0,
+    "monthly_old": 0.0
+   }
+  },
+  {
+   "input": {
+    "annual_income": 500000,
+    "deductions": {}
+   },
+   "output": {
+    "taxable_new": 425000,
+    "taxable_old": 450000,
+    "tax_new": 0.0,
+    "tax_old": 0.0,
+    "savings": 0.0,
+    "better": "new",
+    "monthly_new": 0.0,
+    "monthly_old": 0.0
+   }
+  },
+  {
+   "input": {
+    "annual_income": 500000,
+    "deductions": {
+     "80c": 150000
+    }
+   },
+   "output": {
+    "taxable_new": 425000,
+    "taxable_old": 300000,
+    "tax_new": 0.0,
+    "tax_old": 0.0,
+    "savings": 0.0,
+    "better": "new",
+    "monthly_new": 0.0,
+    "monthly_old": 0.0
+   }
+  },
+  {
+   "input": {
+    "annual_income": 500000,
+    "deductions": {
+     "80c": 200000,
+     "80ccd1b": 50000,
+     "80d_self": 25000,
+     "80d_parents": 50000,
+     "hra": 120000
+    }
+   },
+   "output": {
+    "taxable_new": 425000,
+    "taxable_old": 55000,
+    "tax_new": 0.0,
+    "tax_old": 0.0,
+    "savings": 0.0,
+    "better": "new",
+    "monthly_new": 0.0,
+    "monthly_old": 0.0
+   }
+  },
+  {
+   "input": {
+    "annual_income": 700000,
+    "deductions": {}
+   },
+   "output": {
+    "taxable_new": 625000,
+    "taxable_old": 650000,
+    "tax_new": 0.0,
+    "tax_old": 44199.74,
+    "savings": 44199.74,
+    "better": "new",
+    "monthly_new": 0.0,
+    "monthly_old": 3683.3116666666665
+   }
+  },
+  {
+   "input": {
+    "annual_income": 700000,
+    "deductions": {
+     "80c": 150000
+    }
+   },
+   "output": {
+    "taxable_new": 625000,
+    "taxable_old": 500000,
+    "tax_new": 0.0,
+    "tax_old": 0.0,
+    "savings": 0.0,
+    "better": "new",
+    "monthly_new": 0.0,
+    "monthly_old": 0.0
+   }
+  },
+  {
+   "input": {
+    "annual_income": 700000,
+    "deductions": {
+     "80c": 200000,
+     "80ccd1b": 50000,
+     "80d_self": 25000,
+     "80d_parents": 50000,
+     "hra": 120000
+    }
+   },
+   "output": {
+    "taxable_new": 625000,
+    "taxable_old": 255000,
+    "tax_new": 0.0,
+    "tax_old": 0.0,
+    "savings": 0.0,
+    "better": "new",
+    "monthly_new": 0.0,
+    "monthly_old": 0.0
+   }
+  },
+  {
+   "input": {
+    "annual_income": 775000,
+    "deductions": {}
+   },
+   "output": {
+    "taxable_new": 700000,
+    "taxable_old": 725000,
+    "tax_new": 0.0,
+    "tax_old": 59799.740000000005,
+    "savings": 59799.740000000005,
+    "better": "new",
+    "monthly_new": 0.0,
+    "monthly_old": 4983.311666666667
+   }
+  },
+  {
+   "input": {
+    "annual_income": 775000,
+    "deductions": {
+     "80c": 150000
+    }
+   },
+   "output": {
+    "taxable_new": 700000,
+    "taxable_old": 575000,
+    "tax_new": 0.0,
+    "tax_old": 28599.74,
+    "savings": 28599.74,
+    "better": "new",
+    "monthly_new": 0.0,
+    "monthly_old": 2383.311666666667
+   }
+  },
+  {
+   "input": {
+    "annual_income": 775000,
+    "deductions": {
+     "80c": 200000,
+     "80ccd1b": 50000,
+     "80d_self": 25000,
+     "80d_parents": 50000,
+     "hra": 120000
+    }
+   },
+   "output": {
+    "taxable_new": 700000,
+    "taxable_old": 330000,
+    "tax_new": 0.0,
+    "tax_old": 0.0,
+    "savings": 0.0,
+    "better": "new",
+    "monthly_new": 0.0,
+    "monthly_old": 0.0
+   }
+  },
+  {
+   "input": {
+    "annual_income": 900000,
+    "deductions": {}
+   },
+   "output": {
+    "taxable_new": 825000,
+    "taxable_old": 850000,
+    "tax_new": 33799.844000000005,
+    "tax_old": 85799.74,
+    "savings": 51999.896,
+    "better": "new",
+    "monthly_new": 2816.653666666667,
+    "monthly_old": 7149.9783333333335
+   }
+  },
+  {
+   "input": {
+    "annual_income": 900000,
+    "deductions": {
+     "80c": 150000
+    }
+   },
+   "output": {
+    "taxable_new": 825000,
+    "taxable_old": 700000,
+    "tax_new": 33799.844000000005,
+    "tax_old": 54599.740000000005,
+    "savings": 20799.896,
+    "better": "new",
+    "monthly_new": 2816.653666666667,
+    "monthly_old": 4549.9783333333335
+   }
+  },
+  {
+   "input": {
+    "annual_income": 900000,
+    "deductions": {
+     "80c": 200000,
+     "80ccd1b": 50000,
+     "80d_self": 25000,
+     "80d_parents": 50000,
+     "hra": 120000
+    }
+   },
+   "output": {
+    "taxable_new": 825000,
+    "taxable_old": 455000,
+    "tax_new": 33799.844000000005,
+    "tax_old": 0.0,
+    "savings": 33799.844000000005,
+    "better": "old",
+    "monthly_new": 2816.653666666667,
+    "monthly_old": 0.0
+   }
+  },
+  {
+   "input": {
+    "annual_income": 1000000,
+    "deductions": {}
+   },
+   "output": {
+    "taxable_new": 925000,
+    "taxable_old": 950000,
+    "tax_new": 44199.844000000005,
+    "tax_old": 106599.74,
+    "savings": 62399.896,
+    "better": "new",
+    "monthly_new": 3683.3203333333336,
+    "monthly_old": 8883.311666666666
+   }
+  },
+  {
+   "input": {
+    "annual_income": 1000000,
+    "deductions": {
+     "80c": 150000
+    }
+   },
+   "output": {
+    "taxable_new": 925000,
+    "taxable_old": 800000,
+    "tax_new": 44199.844000000005,
+    "tax_old": 75399.74,
+    "savings": 31199.896,
+    "better": "new",
+    "monthly_new": 3683.3203333333336,
+    "monthly_old": 6283.311666666667
+   }
+  },
+  {
+   "input": {
+    "annual_income": 1000000,
+    "deductions": {
+     "80c": 200000,
+     "80ccd1b": 50000,
+     "80d_self": 25000,
+     "80d_parents": 50000,
+     "hra": 120000
+    }
+   },
+   "output": {
+    "taxable_new": 925000,
+    "taxable_old": 555000,
+    "tax_new": 44199.844000000005,
+    "tax_old": 24439.74,
+    "savings": 19760.104000000003,
+    "better": "old",
+    "monthly_new": 3683.3203333333336,
+    "monthly_old": 2036.6450000000002
+   }
+  },
+  {
+   "input": {
+    "annual_income": 1275000,
+    "deductions": {}
+   },
+   "output": {
+    "taxable_new": 1200000,
+    "taxable_old": 1225000,
+    "tax_new": 83199.68800000001,
+    "tax_old": 187199.428,
+    "savings": 103999.74,
+    "better": "new",
+    "monthly_new": 6933.307333333334,
+    "monthly_old": 15599.952333333335
+   }
+  },
+  {
+   "input": {
+    "annual_income": 1275000,
+    "deductions": {
+     "80c": 150000
+    }
+   },
+   "output": {
+    "taxable_new": 1200000,
+    "taxable_old": 1075000,
+    "tax_new": 83199.68800000001,
+    "tax_old": 140399.428,
+    "savings": 57199.740000000005,
+    "better": "new",
+    "monthly_new": 6933.307333333334,
+    "monthly_old": 11699.952333333335
+   }
+  },
+  {
+   "input": {
+    "annual_income": 1275000,
+    "deductions": {
+     "80c": 200000,
+     "80ccd1b": 50000,
+     "80d_self": 25000,
+     "80d_parents": 50000,
+     "hra": 120000
+    }
+   },
+   "output": {
+    "taxable_new": 1200000,
+    "taxable_old": 830000,
+    "tax_new": 83199.68800000001,
+    "tax_old": 81639.74,
+    "savings": 1559.948000000004,
+    "better": "old",
+    "monthly_new": 6933.307333333334,
+    "monthly_old": 6803.311666666667
+   }
+  },
+  {
+   "input": {
+    "annual_income": 1500000,
+    "deductions": {}
+   },
+   "output": {
+    "taxable_new": 1425000,
+    "taxable_old": 1450000,
+    "tax_new": 129999.48000000003,
+    "tax_old": 257399.42799999999,
+    "savings": 127399.94799999996,
+    "better": "new",
+    "monthly_new": 10833.290000000003,
+    "monthly_old": 21449.95233333333
+   }
+  },
+  {
+   "input": {
+    "annual_income": 1500000,
+    "deductions": {
+     "80c": 150000
+    }
+   },
+   "output": {
+    "taxable_new": 1425000,
+    "taxable_old": 1300000,
+    "tax_new": 129999.48000000003,
+    "tax_old": 210599.428,
+    "savings": 80599.94799999999,
+    "better": "new",
+    "monthly_new": 10833.290000000003,
+    "monthly_old": 17549.952333333335
+   }
+  },
+  {
+   "input": {
+    "annual_income": 1500000,
+    "deductions": {
+     "80c": 200000,
+     "80ccd1b": 50000,
+     "80d_self": 25000,
+     "80d_parents": 50000,
+     "hra": 120000
+    }
+   },
+   "output": {
+    "taxable_new": 1425000,
+    "taxable_old": 1055000,
+    "tax_new": 129999.48000000003,
+    "tax_old": 134159.428,
+    "savings": 4159.947999999989,
+    "better": "new",
+    "monthly_new": 10833.290000000003,
+    "monthly_old": 11179.952333333335
+   }
+  },
+  {
+   "input": {
+    "annual_income": 2000000,
+    "deductions": {}
+   },
+   "output": {
+    "taxable_new": 1925000,
+    "taxable_old": 1950000,
+    "tax_new": 278199.168,
+    "tax_old": 413399.428,
+    "savings": 135200.26,
+    "better": "new",
+    "monthly_new": 23183.264,
+    "monthly_old": 34449.952333333335
+   }
+  },
+  {
+   "input": {
+    "annual_income": 2000000,
+    "deductions": {
+     "80c": 150000
+    }
+   },
+   "output": {
+    "taxable_new": 1925000,
+    "taxable_old": 1800000,
+    "tax_new": 278199.168,
+    "tax_old": 366599.42799999996,
+    "savings": 88400.25999999995,
+    "better": "new",
+    "monthly_new": 23183.264,
+    "monthly_old": 30549.95233333333
+   }
+  },
+  {
+   "input": {
+    "annual_income": 2000000,
+    "deductions": {
+     "80c": 200000,
+     "80ccd1b": 50000,
+     "80d_self": 25000,
+     "80d_parents": 50000,
+     "hra": 120000
+    }
+   },
+   "output": {
+    "taxable_new": 1925000,
+    "taxable_old": 1555000,
+    "tax_new": 278199.168,
+    "tax_old": 290159.42799999996,
+    "savings": 11960.259999999951,
+    "better": "new",
+    "monthly_new": 23183.264,
+    "monthly_old": 24179.95233333333
+   }
+  },
+  {
+   "input": {
+    "annual_income": 2500000,
+    "deductions": {}
+   },
+   "output": {
+    "taxable_new": 2425000,
+    "taxable_old": 2450000,
+    "tax_new": 434199.168,
+    "tax_old": 569399.428,
+    "savings": 135200.25999999995,
+    "better": "new",
+    "monthly_new": 36183.264,
+    "monthly_old": 47449.95233333333
+   }
+  },
+  {
+   "input": {
+    "annual_income": 2500000,
+    "deductions": {
+     "80c": 150000
+    }
+   },
+   "output": {
+    "taxable_new": 2425000,
+    "taxable_old": 2300000,
+    "tax_new": 434199.168,
+    "tax_old": 522599.428,
+    "savings": 88400.26000000001,
+    "better": "new",
+    "monthly_new": 36183.264,
+    "monthly_old": 43549.952333333335
+   }
+  },
+  {
+   "input": {
+    "annual_income": 2500000,
+    "deductions": {
+     "80c": 200000,
+     "80ccd1b": 50000,
+     "80d_self": 25000,
+     "80d_parents": 50000,
+     "hra": 120000
+    }
+   },
+   "output": {
+    "taxable_new": 2425000,
+    "taxable_old": 2055000,
+    "tax_new": 434199.168,
+    "tax_old": 446159.428,
+    "savings": 11960.26000000001,
+    "better": "new",
+    "monthly_new": 36183.264,
+    "monthly_old": 37179.952333333335
+   }
+  },
+  {
+   "input": {
+    "annual_income": 5000000,
+    "deductions": {}
+   },
+   "output": {
+    "taxable_new": 4925000,
+    "taxable_old": 4950000,
+    "tax_new": 1214199.168,
+    "tax_old": 1349399.428,
+    "savings": 135200.26,
+    "better": "new",
+    "monthly_new": 101183.26400000001,
+    "monthly_old": 112449.95233333333
+   }
+  },
+  {
+   "input": {
+    "annual_income": 5000000,
+    "deductions": {
+     "80c": 150000
+    }
+   },
+   "output": {
+    "taxable_new": 4925000,
+    "taxable_old": 4800000,
+    "tax_new": 1214199.168,
+    "tax_old": 1302599.428,
+    "savings": 88400.26000000001,
+    "better": "new",
+    "monthly_new": 101183.26400000001,
+    "monthly_old": 108549.95233333333
+   }
+  },
+  {
+   "input": {
+    "annual_income": 5000000,
+    "deductions": {
+     "80c": 200000,
+     "80ccd1b": 50000,
+     "80d_self": 25000,
+     "80d_parents": 50000,
+     "hra": 120000
+    }
+   },
+   "output": {
+    "taxable_new": 4925000,
+    "taxable_old": 4555000,
+    "tax_new": 1214199.168,
+    "tax_old": 1226159.428,
+    "savings": 11960.26000000001,
+    "better": "new",
+    "monthly_new": 101183.26400000001,
+    "monthly_old": 102179.95233333333
+   }
+  }
+ ],
+ "monte_carlo": [
+  {
+   "input": {
+    "monthly_sip": 5000,
+    "years": 10,
+    "annual_return": 0.12,
+    "volatility": 0.18,
+    "n_sims": 4000
+   },
+   "output": {
+    "p10": 680212.318035883,
+    "p25": 847708.9574432567,
+    "p50": 1086214.8161549473,
+    "p75": 1394125.1762423473,
+    "p90": 1751339.1267341927,
+    "invested": 600000,
+    "mean": 1170873.9838277877
+   }
+  },
+  {
+   "input": {
+    "monthly_sip": 20000,
+    "years": 5,
+    "annual_return": 0.1,
+    "volatility": 0.12,
+    "n_sims": 4000
+   },
+   "output": {
+    "p10": 1256665.45375743,
+    "p25": 1385674.050815487,
+    "p50": 1538528.879145044,
+    "p75": 1717424.1163559412,
+    "p90": 1905287.9389571527,
+    "invested": 1200000,
+    "mean": 1565875.095180729
+   }
+  },
+  {
+   "input": {
+    "monthly_sip": 1000,
+    "years": 20,
+    "annual_return": 0.14,
+    "volatility": 0.25,
+    "n_sims": 4000
+   },
+   "output": {
+    "p10": 341900.8958382102,
+    "p25": 545196.2671205103,
+    "p50": 922843.2437131035,
+    "p75": 1605034.2683414447,
+    "p90": 2661201.2963193525,
+    "invested": 240000,
+    "mean": 1300831.990717021
+   }
+  },
+  {
+   "input": {
+    "monthly_sip": 0,
+    "years": 10,
+    "annual_return": 0.12,
+    "volatility": 0.18,
+    "n_sims": 4000
+   },
+   "output": {
+    "p10": 0,
+    "p25": 0,
+    "p50": 0,
+    "p75": 0,
+    "p90": 0,
+    "invested": 0
+   }
+  }
+ ]
+}

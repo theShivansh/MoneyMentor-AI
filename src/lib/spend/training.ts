@@ -1,0 +1,56 @@
+/**
+ * Bundled labelled narrations for the Naive Bayes categoriser. Hand-written examples in the shapes
+ * Indian bank and UPI exports use (UPI/<ref>/<merchant>, POS, NEFT, ACH, IMPS). No real customer data.
+ */
+export const TRAINING: [string, string][] = [
+  ["UPI/swiggy/order payment", "Food delivery"], ["UPI-ZOMATO-ORDER", "Food delivery"], ["swiggy instamart", "Groceries"],
+  ["zomato online order", "Food delivery"], ["UPI/eatsure", "Food delivery"], ["dominos pizza online", "Food delivery"],
+  ["blinkit grocery", "Groceries"], ["zepto order", "Groceries"], ["bigbasket", "Groceries"], ["dmart ready", "Groceries"],
+  ["POS reliance fresh", "Groceries"], ["more supermarket", "Groceries"], ["jiomart grocery", "Groceries"], ["kirana store upi", "Groceries"],
+  ["POS starbucks", "Dining"], ["cafe coffee day", "Dining"], ["chaayos", "Dining"], ["barbeque nation", "Dining"],
+  ["haldiram restaurant", "Dining"], ["mcdonalds", "Dining"], ["kfc pos", "Dining"], ["restaurant bill", "Dining"],
+  ["uber trip", "Transport"], ["ola cabs ride", "Transport"], ["rapido bike", "Transport"], ["metro card recharge", "Transport"],
+  ["irctc ticket", "Travel"], ["namma yatri auto", "Transport"], ["fastag recharge", "Transport"], ["redbus ticket", "Travel"],
+  ["indian oil petrol", "Fuel"], ["hpcl fuel station", "Fuel"], ["bharat petroleum", "Fuel"], ["shell petrol pump", "Fuel"],
+  ["amazon pay india", "Shopping"], ["flipkart order", "Shopping"], ["myntra fashion", "Shopping"], ["ajio order", "Shopping"],
+  ["nykaa beauty", "Shopping"], ["meesho order", "Shopping"], ["decathlon pos", "Shopping"], ["croma electronics", "Shopping"],
+  ["netflix subscription", "Subscriptions"], ["spotify premium", "Subscriptions"], ["youtube premium google", "Subscriptions"],
+  ["amazon prime membership", "Subscriptions"], ["disney hotstar", "Subscriptions"], ["chatgpt plus openai", "Subscriptions"],
+  ["apple icloud storage", "Subscriptions"], ["google one storage", "Subscriptions"], ["sonyliv premium", "Subscriptions"],
+  ["bescom electricity bill", "Utilities"], ["tata power bill", "Utilities"], ["adani electricity", "Utilities"],
+  ["msedcl electricity", "Utilities"], ["indane gas booking", "Utilities"], ["water bill municipal", "Utilities"], ["piped gas igl", "Utilities"],
+  ["jio prepaid recharge", "Mobile & internet"], ["airtel postpaid bill", "Mobile & internet"], ["vi recharge", "Mobile & internet"],
+  ["act fibernet broadband", "Mobile & internet"], ["airtel xstream fiber", "Mobile & internet"], ["bsnl broadband", "Mobile & internet"],
+  ["apollo pharmacy", "Health"], ["pharmeasy order", "Health"], ["1mg medicines", "Health"], ["practo consultation", "Health"],
+  ["cult fit membership", "Health"], ["hospital bill", "Health"], ["dental clinic", "Health"],
+  ["lic premium", "Insurance"], ["hdfc ergo health insurance", "Insurance"], ["star health premium", "Insurance"],
+  ["acko car insurance", "Insurance"], ["policybazaar premium", "Insurance"], ["term insurance icici pru", "Insurance"],
+  ["udemy course", "Education"], ["coursera", "Education"], ["college fee payment", "Education"], ["byjus", "Education"], ["unacademy", "Education"],
+  ["makemytrip booking", "Travel"], ["goibibo hotel", "Travel"], ["indigo airlines", "Travel"], ["air india ticket", "Travel"], ["oyo rooms", "Travel"],
+  ["bookmyshow movie", "Entertainment"], ["pvr cinemas", "Entertainment"], ["inox movies", "Entertainment"], ["steam games", "Entertainment"],
+  ["playstation store", "Entertainment"], ["dream11", "Entertainment"],
+  ["ACH home loan emi", "EMI & loans"], ["bajaj finserv emi", "EMI & loans"], ["car loan emi", "EMI & loans"], ["credit card payment", "EMI & loans"],
+  ["personal loan emi", "EMI & loans"], ["education loan emi", "EMI & loans"],
+  ["zerodha coin sip", "Investments"], ["groww mutual fund", "Investments"], ["ACH sip hdfc mf", "Investments"], ["ppf deposit", "Investments"],
+  ["nps contribution", "Investments"], ["kuvera sip", "Investments"], ["recurring deposit", "Investments"],
+  ["rent payment landlord", "Rent"], ["house rent", "Rent"], ["nobroker rent", "Rent"], ["pg rent", "Rent"], ["flat maintenance society", "Rent"],
+  ["NEFT to self", "Transfers"], ["IMPS transfer friend", "Transfers"], ["UPI to mom", "Transfers"], ["paytm wallet load", "Transfers"],
+  ["ATM cash withdrawal", "Cash"], ["ATW cash", "Cash"], ["cash withdrawal atm", "Cash"],
+];
+
+/** High-precision keyword rules, applied before the model. */
+export const RULES: [RegExp, string][] = [
+  [/\b(rent|landlord|nobroker|society maint)/i, "Rent"],
+  [/\b(atm|atw|cash wdl|cash withdrawal)\b/i, "Cash"],
+  [/\b(netflix|spotify|prime video|hotstar|youtube ?premium|icloud|google one|sonyliv|zee5|openai|chatgpt)/i, "Subscriptions"],
+  [/\b(swiggy|zomato|eatsure|dominos)\b(?!.*instamart)/i, "Food delivery"],
+  [/\b(blinkit|zepto|bigbasket|instamart|dmart|jiomart)\b/i, "Groceries"],
+  [/\b(uber|ola|rapido|metro|fastag)\b/i, "Transport"],
+  [/\b(petrol|fuel|hpcl|bpcl|indian ?oil)\b/i, "Fuel"],
+  [/\b(emi|loan|bajaj fin)\b/i, "EMI & loans"],
+  [/\b(sip|mutual fund|zerodha|groww|kuvera|ppf|nps)\b/i, "Investments"],
+  [/\b(electricity|bescom|tata power|gas booking|water bill)\b/i, "Utilities"],
+  [/\b(jio|airtel|recharge|broadband|fibernet)\b/i, "Mobile & internet"],
+  [/\b(premium|insurance|lic)\b/i, "Insurance"],
+  [/\b(salary|sal cr)\b/i, "Transfers"],
+];

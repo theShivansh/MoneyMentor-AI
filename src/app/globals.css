@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-abyss: #070b1a;
+  --color-gate: #121a33;
+  --color-gate-2: #18223f;
+  --color-system: #5cc8ff;
+  --color-mana: #8f7cff;
+  --color-gold: #f2c14e;
+  --color-alert: #ff5d73;
+  --color-ok: #4fe0a6;
+  --color-ink: #e6ecff;
+  --color-muted: #8a96b8;
+  --color-line: rgb(92 200 255 / 0.18);
+  --font-display: var(--font-chakra), "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex), "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html { color-scheme: dark; }
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgb(143 124 255 / 0.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgb(92 200 255 / 0.08), transparent 60%),
+    var(--color-abyss);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+}
+
+@layer components {
+/* The "System window": a panel with corner brackets, the one visual device used everywhere. */
+.sys {
+  position: relative;
+  background: linear-gradient(180deg, rgb(24 34 63 / 0.92), rgb(18 26 51 / 0.92));
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+}
+.sys::before, .sys::after {
+  content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none;
+  border-color: var(--color-system);
+}
+.sys::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 6px; }
+.sys::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 6px; }
+.sys-title { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.01em; color: var(--color-system); }
+.num { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+
+.field {
+  width: 100%; background: rgb(7 11 26 / 0.7); border: 1px solid var(--color-line); border-radius: 4px;
+  padding: 0.5rem 0.65rem; color: var(--color-ink); font-family: var(--font-display);
+}
+.field:focus { outline: 2px solid var(--color-system); outline-offset: 1px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 4px; padding: 0.55rem 1rem;
+  font-family: var(--font-display); font-weight: 600; transition: background-color 120ms, color 120ms;
+}
+.btn-primary { background: var(--color-system); color: var(--color-abyss); }
+.btn-primary:hover { background: #8adaff; }
+.btn-ghost { border: 1px solid var(--color-line); color: var(--color-ink); }
+.btn-ghost:hover { border-color: var(--color-system); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--color-system); outline-offset: 2px; }
+
+}
+
+/* One orchestrated moment: the rank card powers on when the plan lands. */
+@keyframes awaken { from { opacity: 0; transform: scale(0.98); filter: brightness(1.8); } to { opacity: 1; transform: none; filter: none; } }
+.awaken { animation: awaken 520ms cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .awaken { animation: none; } }
+
+.prose-plan p, .prose-plan li { line-height: 1.6; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
